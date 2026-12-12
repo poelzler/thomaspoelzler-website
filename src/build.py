@@ -426,9 +426,10 @@ def build_preview():
         img["/files/cv/" + f] = "data:image/webp;base64," + b64(os.path.join(A, "files", "cv", f))
     for f in sorted(os.listdir(os.path.join(A, "img", "books"))):
         img["/img/books/" + f] = "data:image/jpeg;base64," + b64(os.path.join(A, "img", "books", f))
-    for f in sorted(os.listdir(os.path.join(A, "img", "pictures"))):
+    pics = os.path.join(A, "img", "pictures")
+    for f in sorted(os.listdir(pics)) if os.path.isdir(pics) else []:  # fehlt in der Sicherung ohne Reisefotos
         if f.endswith("-800.webp"):
-            img["/img/pictures/" + f] = "data:image/webp;base64," + b64(os.path.join(A, "img", "pictures", f))
+            img["/img/pictures/" + f] = "data:image/webp;base64," + b64(os.path.join(pics, f))
 
     def localize(s):
         # Vorschau: nur die kleinen Fotos einbetten (srcset würde die Daten verdoppeln)
