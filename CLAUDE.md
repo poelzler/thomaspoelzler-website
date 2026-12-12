@@ -123,6 +123,8 @@ python3 tools/cv_build.py --fonts <Ordner mit den Schriftdateien> --out <Ordner 
 Die Schriften (ARIAL.TTF, ARIALI.TTF, ARIALBD.TTF, ARIALBI.TTF, Verdana.ttf, VERDANAI.TTF) liegen in
 den Projektdateien bzw. Chat-Anhängen, nicht im Repository (Lizenz, öffentliches Repository).
 Sind sie nicht auffindbar: Thomas bitten, sie anzuhängen. Nie mit Ersatzschriften exportieren.
+Alternative ohne LibreOffice und Schriftordner (für Thomas’ Notfall-Anleitung): ein in Word exportiertes PDF mit
+`python3 tools/cv_build.py --pdf <Datei.pdf>` übernehmen (prüft, dass Arial und Verdana eingebettet sind).
 Das Skript ersetzt `src/assets/files/CV_Thomas_Poelzler.pdf`, die Seitenbilder und die Bildliste in
 `src/pages/cv.html` und legt `CV_Thomas_Poelzler_<Datum>.docx/.pdf` im Download-Ordner ab.
 Danach: PDF-Seiten ansehen (Seitenumbrüche, neue Stellen), `python3 src/build.py`, beide Download-

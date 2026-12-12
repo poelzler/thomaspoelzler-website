@@ -8,6 +8,9 @@ Aufruf (vom Repository-Hauptordner aus):
          Die Schriften werden nach ~/.fonts kopiert. Ohne Arial, Arial Italic und Verdana
          bricht das Skript ab: Das PDF darf nie mit Ersatzschriften erzeugt werden.
 --out    Ordner für die Download-Kopien CV_Thomas_Poelzler_<Datum>.docx/.pdf (Standard: ./cv-out)
+--pdf    Statt der Umwandlung mit LibreOffice ein fertiges PDF verwenden (z. B. in Word exportiert).
+         Dann sind --fonts und LibreOffice nicht nötig; das PDF muss Arial und Verdana enthalten.
+         Beispiel: python3 tools/cv_build.py --pdf CV.pdf
 Danach: python3 src/build.py, prüfen, committen, pushen.
 """
 import argparse, datetime, glob, io, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -74,6 +77,19 @@ def to_pdf(docx):
     return out
 
 
+def from_pdf(path):
+    """Fertiges PDF (z. B. aus Word) übernehmen; nur mit Originalschriften."""
+    d = pymupdf.open(path)
+    fonts = {f[3].split("+")[-1] for p in d for f in p.get_fonts()}
+    if not (any("Arial" in f for f in fonts) and any("Verdana" in f for f in fonts)) or \
+            any("Liberation" in f or "DejaVu" in f for f in fonts):
+        sys.exit("FEHLER: PDF enthält nicht die Originalschriften Arial und Verdana: %s" % sorted(fonts))
+    d.set_metadata({"title": "CV Thomas Pölzler", "author": "Thomas Pölzler", "creator": "", "producer": ""})
+    out = os.path.join(tempfile.mkdtemp(), "final.pdf")
+    d.save(out, garbage=4, deflate=True)
+    return out
+
+
 def update_site(pdf):
     shutil.copy(pdf, SITE_PDF)
     d = pymupdf.open(pdf)
@@ -98,11 +114,15 @@ def main():
     ap.add_argument("--fonts")
     ap.add_argument("--out", default=os.path.join(ROOT, "cv-out"))
     ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--pdf")
     a = ap.parse_args()
-    if a.fonts:
-        install_fonts(a.fonts)
-    check_fonts()
-    pdf = to_pdf(DOCX)
+    if a.pdf:
+        pdf = from_pdf(a.pdf)
+    else:
+        if a.fonts:
+            install_fonts(a.fonts)
+        check_fonts()
+        pdf = to_pdf(DOCX)
     n = update_site(pdf)
     os.makedirs(a.out, exist_ok=True)
     base = os.path.join(a.out, "CV_Thomas_Poelzler_%s" % a.date)
