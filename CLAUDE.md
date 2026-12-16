@@ -93,8 +93,9 @@ Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forth
 Bewusst unverändert (Thomas entscheidet später): Laufzeit und Schedule, Events in der Zukunftsform, Funktion von
 Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
 
-Offen (am 16.12.2026 gefragt): ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie
-unveröffentlicht werden soll (geht nur im Google-Sites-Editor, also durch Thomas). Antwort hier nachtragen.
+Entscheidung 16.12.2026: Thomas nimmt die Google-Sites-Seite selbst offline (Pfeil neben „Veröffentlichen“ →
+„Veröffentlichung aufheben“; die Site bleibt in seinem Drive). Handy-Screenshots des Originals gab es nicht (das
+Screenshot-Tool meldete „Failed to load“); schickt Thomas welche, die Handy-Ansicht danach angleichen.
 
 ## Publikation hinzufügen
 
