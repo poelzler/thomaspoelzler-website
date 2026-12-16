@@ -94,7 +94,7 @@ KU Eichstätt-Ingolstadt, Affiliation auf Thomas’ Wunsch angepasst), Oxford au
 und Google-Weiterleitungslinks ersetzt, „Publications“ im Kurzporträt auf /research/papers verlinkt,
 Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forthcoming“), Startseite „The project started
 in October 2023“ statt „runs from October 2023 to September 2026“ (beides 12/2026 auf Thomas’ Wunsch).
-Bewusst unverändert (Thomas entscheidet später): Schedule auf „Project“, Events in der Zukunftsform, Funktion von
+„Schedule“ auf „Project“: Text von Thomas statt der Stationen (12/2026). Bewusst unverändert: Events in der Zukunftsform, Funktion von
 Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute), Jeroen Hopster als
 Assistant Professor (so laut Uni-Utrecht-Seite, 12/2026; Thomas vermutete Associate).
 
