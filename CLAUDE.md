@@ -91,6 +91,13 @@ Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
 4. Thomas fragen, ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie unveröffentlicht
    werden soll (geht nur im Google-Sites-Editor, also durch ihn).
 
+Bereits geprüft (2. Chat, 16.12.2026), damit niemand dieselben Sackgassen wiederholt: Die Bilder liegen nicht als
+eigene Dateien in Thomas’ Google Drive (dort nur die Site „IMPARTIAL“ selbst, nicht exportierbar). Die Bildadressen
+stehen jetzt unter `https://sites.google.com/sitesv-images-rt/APXyLQ…` (Kennungen ändern sich); WebFetch lädt sie nicht
+(Fehler bzw. Adresse zu lang), die Shell erreicht keine Google-Server, Claude in Chrome war nicht verbunden.
+Mögliche Wege: Claude in Chrome am Computer, Freigabe der Domains `sites.google.com`, `*.googleusercontent.com`,
+`*.gstatic.com`, `fonts.googleapis.com` in den claude.ai-Einstellungen, oder Thomas schickt die Bilder als Anhang.
+
 ## Publikation hinzufügen
 
 Website (`src/papers_data.json`, Reihenfolge = Reihenfolge im CV, neueste zuerst):
