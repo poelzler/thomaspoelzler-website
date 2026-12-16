@@ -8,7 +8,8 @@
   var searchForm = document.querySelector('.search-card');
   var searchInput = document.querySelector('.search-input');
   var scrim = document.querySelector('.scrim');
-  var SITE = 'thomaspoelzler.com';
+  // Suchbereich: data-site am Suchformular (IMPARTIAL: thomaspoelzler.com/impartial), sonst die ganze Domain
+  var SITE = (searchForm && searchForm.getAttribute('data-site')) || 'thomaspoelzler.com';
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 

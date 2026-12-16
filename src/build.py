@@ -11,6 +11,7 @@ import subprocess
 import os
 import re
 import shutil
+import sys
 
 import papers
 
@@ -102,9 +103,9 @@ ICON = {
 e = lambda s: html.escape(s, quote=True)
 
 
-def desktop_nav(cur):
+def desktop_nav(cur, nav=None):
     out = ['<nav class="main-nav" aria-label="Main"><ul>']
-    for label, href, subs in NAV:
+    for label, href, subs in (nav or NAV):
         cls = ' class="current"' if href == cur else ""
         aria = ' aria-current="page"' if href == cur else ""
         if not subs:
@@ -126,9 +127,9 @@ def desktop_nav(cur):
 DRAWER_TITLE = True
 
 
-def drawer_nav(cur):
+def drawer_nav(cur, nav=None):
     out = ['<ul class="drawer-nav">']
-    for label, href, subs in NAV:
+    for label, href, subs in (nav or NAV):
         if not subs:
             c = ' class="current"' if href == cur else ""
             a = ' aria-current="page"' if href == cur else ""
@@ -148,17 +149,29 @@ def drawer_nav(cur):
     return "".join(out)
 
 
-def chrome_top(cur):
+# Kopfleiste der persönlichen Seite; die IMPARTIAL-Seite (src/impartial.py) übergibt eigene Werte
+MAIN_CHROME = {
+    "nav": None,  # None = NAV
+    "home": "/",
+    "logo": '<img class="logo" src="/img/logo-unigraz.png" width="52" height="44" alt="University of Graz">',
+    "brand": "Thomas Pölzler",
+    "drawer_title": "Thomas Pölzler",
+    "search_site": None,  # None = ganze Domain (site.js)
+}
+
+
+def chrome_top(cur, site=None):
+    s = dict(MAIN_CHROME, **(site or {}))
     return (
         '<a class="skip" href="#main">Skip to main content</a>\n'
         '<header class="site-header">\n'
         '  <button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer">%(menu)s</button>\n'
-        '  <a class="brand" href="/"><img class="logo" src="/img/logo-unigraz.png" width="52" height="44" alt="University of Graz"><span class="brand-name">Thomas Pölzler</span></a>\n'
+        '  <a class="brand" href="%(home)s">%(logo)s<span class="brand-name">%(brand)s</span></a>\n'
         '  %(nav)s\n'
         '  <button class="search-btn" type="button" aria-label="Search this site" aria-expanded="false" aria-controls="search-panel">%(search)s</button>\n'
         '</header>\n'
         '<div class="search-panel" id="search-panel">\n'
-        '  <form class="search-card" role="search" action="https://www.google.com/search" target="_blank">\n'
+        '  <form class="search-card" role="search" action="https://www.google.com/search" target="_blank"%(sdata)s>\n'
         '    <button class="search-back" type="button" aria-label="Close search">%(back)s</button>\n'
         '    <span class="search-icon">%(search)s</span>\n'
         '    <input class="search-input" type="search" name="q" placeholder="Search this site" aria-label="Search this site" autocomplete="off">\n'
@@ -170,8 +183,10 @@ def chrome_top(cur):
         '%(dtitle)s'
         '  %(drawer)s\n'
         '</aside>\n'
-    ) % dict(ICON, nav=desktop_nav(cur), drawer=drawer_nav(cur),
-           dtitle='  <span class="drawer-title" aria-hidden="true">Thomas Pölzler</span>\n' if DRAWER_TITLE else '')
+    ) % dict(ICON, nav=desktop_nav(cur, s["nav"]), drawer=drawer_nav(cur, s["nav"]),
+           home=s["home"], logo=s["logo"], brand=e(s["brand"]),
+           sdata=' data-site="%s"' % e(s["search_site"]) if s["search_site"] else '',
+           dtitle='  <span class="drawer-title" aria-hidden="true">%s</span>\n' % e(s["drawer_title"]) if DRAWER_TITLE else '')
 
 
 FOOTER = (
@@ -360,10 +375,13 @@ def build_site():
     doc = re.sub(r'<link rel="canonical"[^>]*>\n', '<meta name="robots" content="noindex">\n', doc)
     doc = re.sub(r'<meta property="og:url"[^>]*>\n', "", doc)
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(doc)
+    # Projektseite IMPARTIAL unter /impartial (eigene Inhalte und Fußzeile, gleiche Kopfleiste)
+    import impartial
+    imp_redirects = impartial.build(sys.modules[__name__])
     # Versionsnummer an CSS/JS anhängen, damit Browser nach Änderungen sofort die neue Datei laden
     import hashlib
     ver = {}
-    for rel in ("css/style.css", "css/fonts.css", "js/site.js"):
+    for rel in ("css/style.css", "css/fonts.css", "js/site.js", "impartial/css/impartial.css"):
         ver["/" + rel] = hashlib.md5(open(os.path.join(OUT, rel), "rb").read()).hexdigest()[:8]
     for dp, _, fs in os.walk(OUT):
         for f in fs:
@@ -377,8 +395,10 @@ def build_site():
                     open(fp, "w", encoding="utf-8").write(t2)
     # Weiterleitungen und Sitemap für Cloudflare Pages
     open(os.path.join(OUT, "_redirects"), "w").write("/start / 301\n/research/publications /research/papers 301\n/research/publications.html /research/papers 301\n/research/papers/* /research/papers 301\n/research/public-philosophy /research/outreach 301\n/files/papers/P%C3%B6lzler%20(2026)%20-%20War%20es%20falsch%20miteinander%20zu%20schlafen%20Jonathan%20Haidt%20hat%20%C3%BCber%20die%20Macht%20der%20Moral%20geschrieben.pdf /files/papers/P%C3%B6lzler%20(2026)%20-%20War%20es%20falsch,%20miteinander%20zu%20schlafen%20Jonathan%20Haidt%20hat%20%C3%BCber%20die%20Macht%20der%20Moral%20geschrieben.pdf 301\n/files/Poelzler_Moral_Reality_Sample_Chapter.pdf /files/books/P%C3%B6lzler%20(2018)%20-%20Moral%20Reality%20and%20the%20Empirical%20Sciences.pdf 301\n")
+    open(os.path.join(OUT, "_redirects"), "a").write("".join(r + "\n" for r in imp_redirects))
     urls = "".join("  <url><loc>%s%s</loc>%s</url>\n" % (SITE_URL, p["path"], "<lastmod>%s</lastmod>" % lastmod(p) if lastmod(p) else "")
                    for p in PAGES)
+    urls += impartial.sitemap_urls(sys.modules[__name__])
     # Alte Adressen der Kurs-PDFs (früher mit „Syllabus “ am Anfang des Dateinamens) weiterleiten
     from urllib.parse import quote
     red = ""

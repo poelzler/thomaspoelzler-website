@@ -41,6 +41,9 @@ Kommunikation mit Thomas: Deutsch, kurz, ohne Fachjargon, ohne typische KI-Flosk
 ## Ablauf bei jeder Website-Änderung
 
 1. Repository klonen (falls noch nicht geschehen) und auf dem neuesten Stand von `main` arbeiten.
+   Bei einem flachen Klon (`--depth 1`) danach die Geschichte ohne Dateiinhalte nachladen:
+   `git fetch --filter=blob:none --depth=1000 origin main`. Sonst bekommen in `sitemap.xml`
+   alle Seiten das Datum des letzten Commits (`lastmod` kommt aus `git log`).
 2. Quelle in `src/` ändern (nie direkt in `dist/`).
 3. `python3 src/build.py` (schreibt `dist/` und `preview/website-vorschau.html`).
 4. Prüfen: geänderte Seite mit Playwright/Chromium aus `dist/` aufrufen (lokaler Server, z. B.
@@ -50,6 +53,43 @@ Kommunikation mit Thomas: Deutsch, kurz, ohne Fachjargon, ohne typische KI-Flosk
 
 Gestaltung: Überschriften/Fußzeile `--accent #947979`, grauer Text `--grey #6a6a6a`.
 Englische Seiten: Anführungszeichen “…”, deutsche Titel „…“.
+
+## IMPARTIAL-Projektseite (/impartial)
+
+Nachbau der Google-Sites-Seite `sites.google.com/view/msca-project-impartial` (MSCA-Projekt IMPARTIAL)
+unter `https://www.thomaspoelzler.com/impartial`, Wunsch von Thomas (12/2026): Inhalt 1:1 mit korrigierten
+Fehlern, Menü und Umbruchpunkte wie bei thomaspoelzler.com („IMPARTIAL“ grau oben links), keine Google-Dienste,
+Impressum nach dem Muster der persönlichen Seite (Thomas ist Medieninhaber, Hosting Cloudflare).
+
+- `src/impartial.py` – Seitenliste, Menü, Kopf, Fußzeile, Bilder (`LOGO`, `EU_BANNER`, `FAVICON`, `OG_IMAGE`),
+  `NOINDEX`. Wird am Ende von `build_site` in `src/build.py` aufgerufen; Kopfleiste über `chrome_top(cur, site)`.
+- `src/impartial/pages/*.html` – Inhalte (start, project, people, publications, events, imprint).
+  `href="pdf:Dateiname.pdf"` verlinkt auf `src/assets/files/papers/` der persönlichen Seite.
+- `src/assets/impartial/css/impartial.css` – Ergänzungen zu `style.css` (Untertitel im Titelbild, Fußzeile).
+- Ausgabe: `dist/impartial.html`, `dist/impartial/*.html`; `/impartial/start` leitet auf `/impartial` weiter.
+- Suche: `data-site="thomaspoelzler.com/impartial"` am Suchformular (`site.js` liest es aus).
+
+Korrigiert gegenüber dem Original: Tippfehler (infomation, Toyko, Nobert, so called), „VOI“ eingeführt,
+Adresse Hilmgasse 4/I statt Attemsgasse 25/II, tote Links (Sektion, Justin Sytsma, Norbert Paulo – jetzt
+KU Eichstätt-Ingolstadt, Affiliation auf Thomas’ Wunsch angepasst), Oxford auf uehiro.ox.ac.uk, Google-Drive-PDFs
+und Google-Weiterleitungslinks ersetzt, „Publications“ im Kurzporträt auf /research/papers verlinkt,
+Twitter-Link auf x.com. Bewusst unverändert (Thomas entscheidet später): Laufzeit und Schedule, Events in der
+Zukunftsform, „forthcoming“ beim Inquiry-Artikel (erschienen 2024), Funktion von Joanna Demaree-Cotton,
+Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
+
+**Offen (Stand 16.12.2026; im damaligen Chat waren Google-Server gesperrt):**
+1. Von der Google-Sites-Seite herunterladen und in `src/assets/impartial/img/` ablegen: Logo oben links
+   (`sitesv-images-rt/APXyLQdWuKszuvc…`, auch og:image), EU-Förderbanner der Fußzeile (`sitesv-images-rt/APXyLQed1w5shH8q…`,
+   w1280), Titelbild der Startseite (Pixabay, NoName_13; CSS-Hintergrund des Kopfbereichs), Favicon (Vecteezy).
+   Dann `LOGO`, `EU_BANNER`, `FAVICON`, `OG_IMAGE` in `src/impartial.py` setzen; die vorläufigen Regeln in
+   `impartial.css` (`.no-logo`, einfarbiges Titelbild `#4f5358`) ersetzen.
+2. Original mit Playwright bei 390, 768 und 1440 px aufnehmen und abgleichen: Farben (Akzent, Fußzeile), Schriften,
+   Kopfbereich der Unterseiten (Bild oder nur Titel?), Spalten (Schedule, Institutions, Supervisors), Größen in
+   der Fußzeile, Social-Symbole (Original: schwarze Google-Symbole; jetzt Simple Icons, CC0).
+3. Danach `NOINDEX = False` (Seiten kommen in die Sitemap) und auf der persönlichen Seite die Links zur
+   Projektseite (`src/pages/start.html`, `src/pages/projects.html`) auf `/impartial` umstellen.
+4. Thomas fragen, ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie unveröffentlicht
+   werden soll (geht nur im Google-Sites-Editor, also durch ihn).
 
 ## Publikation hinzufügen
 

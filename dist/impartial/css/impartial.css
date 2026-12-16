@@ -1,0 +1,51 @@
+/* IMPARTIAL-Projektseite (/impartial): Ergänzungen zu style.css.
+   Kopfleiste, Menü, Seitenmenü, Suche und Umbruchpunkte (767/768 px) kommen unverändert aus style.css. */
+
+/* Vorläufig ohne Logo (Klasse no-logo, solange LOGO in src/impartial.py None ist):
+   der Name steht dort, wo sonst das Logo beginnt */
+.no-logo .brand-name { left: 26px; }
+
+/* Titelbild: vorläufig einfarbig, bis das Originalbild (Pixabay, NoName_13) übernommen ist */
+.imp .hero { background: #4f5358; }
+
+/* Untertitel unter dem Titel der Startseite */
+.imp .hero-sub {
+  margin: 20px 0 0;
+  padding: 0 16px;
+  color: #fff;
+  text-align: center;
+  font: 400 24px/1.4 var(--head);
+}
+@media (min-width: 768px) {
+  .imp .hero-sub { max-width: calc(min(1154.4px, 97.5% - 93.6px) * .6581); padding: 0; }
+}
+
+/* Impressum: Absätze wie auf der persönlichen Seite */
+.content.p-impartial-imprint p { padding-right: 19px; }
+
+/* ---------- Fußzeile ---------- */
+.imp-footer .social { display: flex; gap: 16px; margin-top: 22px; }
+.imp-footer .social a { display: block; color: #fff; }
+.imp-footer .social svg { display: block; width: 28px; height: 28px; fill: currentColor; }
+.imp-footer .eu { margin-top: 26px; }
+.imp-footer .eu img { display: block; max-width: 100%; height: auto; }
+.imp-footer .funding { margin-top: 20px; font: 400 14px/1.55 var(--sans); }
+
+/* ---------- Handy ---------- */
+@media (max-width: 767px) {
+  .no-logo .brand-name { display: block; left: 50px; }
+  /* Startseite: Titelbild mit Untertitel wächst mit dem Inhalt */
+  .imp .hero.has-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 300px;
+    padding: 100px 0 52px;
+  }
+  .imp .hero.has-sub h1, .imp .hero.has-sub .bar { position: static; }
+  .imp .hero.has-sub .bar { margin: 14px 0 0; }
+  .imp .hero-sub { margin-top: 16px; font-size: 18px; }
+  .imp-footer .funding { font-size: 13px; }
+}
