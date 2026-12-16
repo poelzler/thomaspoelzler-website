@@ -78,15 +78,16 @@ Impressum nach dem Muster der persönlichen Seite (Thomas ist Medieninhaber, Hos
   Google-Sites-Seite (`src/pages/start.html`, `src/pages/projects.html`). Umstellung erst, wenn Thomas die Domain geklärt hat
   (dann `NOINDEX = False`, Links auf die neue Adresse, Google-Sites-Seite offline).
 
-Gestaltung nach Screenshots des Originals (1440 × 1080, 1280 × 800, 768 und 390 px, ganze Seiten; auf ±1–2 px nachgemessen):
+Gestaltung nach Screenshots des Originals (1440, 1280, 820, 768, 393 und 390 px, meist ganze Seiten; auf ±1–2 px nachgemessen):
 Unterseiten mit beigem Titelbereich und schwarzem Titel (Maße wie bei der persönlichen Seite); Startseite mit Titelbild
 über die ganze Fensterhöhe, Titel 62 px (Handy 43,33), Untertitel Oswald 24/37 px (Handy 22,67/35) #666, Feld ab 51,3 %
 der Textspalte (Handy ganze Spalte), senkrecht mittig unter der Kopfleiste; Pfeil nach unten. Bei 768 px bricht das
 Original „IMPARTIA/L“ mitten im Wort um – bewusst nicht übernommen. Überschriften 32 px, Abstand davor 44,9 px; Sonderfälle: People
 (`h2.near`, 35,9 px), Project (Abschnitt „People“ mit `p.lh30`, danach `h2.far`, 50,9 px). Fußzeile: Projektname
 Open Sans 20 px in Akzentfarbe, Links schwarz, X/Facebook schwarz in weißen Kreisen (40 px), darunter weißer Streifen
-mit EU-Banner (31,7 % der Textspalte) und Förderhinweis (Roboto 13,33 px, #b7b7b7). Handy: Überschriften 26,67 px,
-Abstand vor der Fußzeile 68,5 px, Banner über die ganze Spalte, Hinweis darunter.
+mit EU-Banner (31,7 % der Textspalte, Abstand zum Hinweis 2,47 % + 9,25 px) und Förderhinweis (Roboto 13,33 px,
+#b7b7b7). Abstand vor der Fußzeile 65 px, bei 768–1279 px 68,8 px. Handy: Überschriften 26,67 px (Abstand danach
+17,88 px), Abstand vor der Fußzeile 64 px, Banner über die ganze Spalte, Hinweis darunter.
 
 Korrigiert gegenüber dem Original: Tippfehler (infomation, Toyko, Nobert, so called), „VOI“ eingeführt,
 Adresse Hilmgasse 4/I statt Attemsgasse 25/II, tote Links (Sektion, Justin Sytsma, Norbert Paulo – jetzt

@@ -94,10 +94,10 @@ body.imp {
 /* ---------- Fußzeile ---------- */
 .imp-footer p { margin: 0; padding: 0; }
 .imp-foot-main { background: var(--beige); color: var(--ink); }
-.imp-foot-main .page { padding: 38.8px 8px 32px; }
+.imp-foot-main .page { padding: 37.8px 8px 32px; }
 .imp-foot-main .name { color: var(--accent); font: 400 20px/1.56 var(--sans); }
-.imp-foot-main .links { margin-top: 14.9px; font: 400 16px/24.96px var(--sans); }
-.imp-foot-main .links + .links { margin-top: 16px; }
+.imp-foot-main .links { margin-top: 15.4px; font: 400 16px/24.96px var(--sans); }
+.imp-foot-main .links + .links { margin-top: 16.5px; }
 .imp-foot-main .links a { color: #000; }
 .imp-foot-main .links a.mail { color: inherit; text-decoration: none; }
 .imp-foot-main .social { display: flex; gap: 16px; margin-top: 22px; }
@@ -117,14 +117,19 @@ body.imp {
 .imp-foot-eu .page {
   display: grid;
   grid-template-columns: 31.7% 1fr;
-  column-gap: 3.22%;
+  column-gap: calc(2.47% + 9.25px);
   align-items: start;
   padding: 24.5px 0 25px;
 }
 .imp-foot-eu .eu img { display: block; width: 100%; height: auto; }
-.imp-foot-eu .funding { padding: 6.8px 8px 0 0; color: #b7b7b7; font: 400 13.33px/16.25px var(--head); }
+.imp-foot-eu .funding { padding: 6.8px 8px 5px 0; color: #b7b7b7; font: 400 13.33px/16.25px var(--head); }
 
-/* ---------- Handy (gemessen bei 390 px) ---------- */
+/* Tablet-Breiten: im Original etwas mehr Platz vor der Fußzeile (gemessen bei 768 und 820 px) */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .imp .content { padding-bottom: 68.8px; }
+}
+
+/* ---------- Handy (gemessen bei 390 und 393 px) ---------- */
 @media (max-width: 767px) {
   .imp .cover .hero-text {
     --pw: calc(94% - 15px);
@@ -134,11 +139,13 @@ body.imp {
   .imp .cover h1 { font-size: 43.33px; }
   .imp .cover .hero-sub { font-size: 22.67px; line-height: 35px; }
 
-  .imp .content { padding-bottom: 68.5px; }
-  .imp .content h2.sec { margin-top: 44px; font-size: 26.67px; }
+  .imp .content { padding-bottom: 64px; }
+  .imp .content h2.sec { margin: 44px 0 17.88px; font-size: 26.67px; }
   .imp .content > h2.sec:first-child { margin-top: -0.5px; }
 
   .imp-foot-main .page { padding: 37.8px 8px 32px; }
+  .imp-foot-main .links { margin-top: 16.4px; }
+  .imp-foot-main .links + .links { margin-top: 16px; }
   /* EU-Banner über die ganze Textspalte, darunter mit großem Abstand der Hinweis */
   .imp-foot-eu .page { grid-template-columns: 1fr; row-gap: 55.9px; padding: 22.5px 0 33.4px; }
   .imp-foot-eu .funding { padding: 0 8px; }
