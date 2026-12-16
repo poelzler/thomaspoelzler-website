@@ -11,14 +11,14 @@ src/assets/files/papers/ der persönlichen Seite.
 import json
 import os
 import re
+import subprocess
 from urllib.parse import quote
 
 BASE = "/impartial"            # Adresse der Startseite; alle internen Links beginnen damit
 SITE_URL = "https://www.thomaspoelzler.com"
 
-# Solange der Nachbau nicht fertig ist (Logo, Titelbild, EU-Banner und Favicon fehlen noch):
-# nicht in Suchmaschinen, nicht in der Sitemap. Danach auf False setzen.
-NOINDEX = True
+# True: Seiten nicht in Suchmaschinen und nicht in der Sitemap (war so, solange der Nachbau unfertig war)
+NOINDEX = False
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(ROOT, "impartial", "pages")
@@ -36,7 +36,7 @@ NAV = [
 
 # Seitentitel wie bei Google Sites („IMPARTIAL - Project“ usw.)
 PAGES = [
-    {"path": BASE, "src": "start.html", "hero": "IMPARTIAL",
+    {"path": BASE, "src": "start.html", "hero": "IMPARTIAL", "cover": True,
      "sub": "MSCA Project Making Morality Impartial<br>An Experimental Investigation of the Veil of Ignorance",
      "title": "IMPARTIAL",
      "description": "IMPARTIAL (Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance) is a Marie Skłodowska-Curie project at the University of Graz."},
@@ -52,14 +52,20 @@ PAGES = [
      "description": "Imprint and data protection declaration of the website of the MSCA project IMPARTIAL (University of Graz)."},
 ]
 
-# Bilder aus dem Original, die noch übernommen werden müssen (liegen nur bei Google Sites).
-# Solange ein Wert None ist, fehlt das Element bzw. es gibt einen vorläufigen Ersatz (siehe impartial.css).
-LOGO = None        # z. B. '<img class="logo" src="/impartial/img/logo.png" width="52" height="44" alt="">'
-EU_BANNER = None   # z. B. '<img src="/impartial/img/funded-by-the-eu.png" width="…" height="…" alt="Funded by the European Union">'
-FAVICON = None     # z. B. '<link rel="icon" href="/impartial/img/favicon.png" type="image/png">'
-OG_IMAGE = None    # z. B. ("/impartial/img/title.jpg", 1200, 630)
+# Bilder aus dem Original (12/2026 von Thomas geschickt): Logo der Uni Graz (dieselbe Datei wie auf der
+# persönlichen Seite), EU-Banner, Favicon (Waage, Vecteezy), Titelbild der Startseite (Justitia, Pixabay/NoName_13,
+# in impartial.css); og-image.jpg ist ein Ausschnitt des Titelbilds für geteilte Links.
+LOGO = '<img class="logo" src="/img/logo-unigraz.png" width="52" height="44" alt="University of Graz">'
+EU_BANNER = '<img src="/impartial/img/funded-by-the-eu.jpg" width="1280" height="260" alt="Funded by the European Union" loading="lazy">'
+FAVICON = '<link rel="icon" href="/impartial/img/favicon.png" type="image/png" sizes="32x32">'
+OG_IMAGE = ("/impartial/img/og-image.jpg", 1200, 630, "Statue of Lady Justice holding scales")
+TITLE_IMAGE = "/impartial/img/title.webp"
 
-# Symbole aus Simple Icons (CC0); Twitter heißt inzwischen X
+# Pfeil nach unten am Titelbild der Startseite (wie bei Google Sites)
+CHEVRON = ('<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false">'
+           '<path d="M7.41 7.84 12 12.42l4.59-4.58L18 9.25l-6 6-6-6z"/></svg>')
+
+# Symbole aus Simple Icons (CC0), schwarz in weißen Kreisen wie im Original; Twitter heißt inzwischen X
 SOCIAL = [
     ("X (Twitter)", "https://x.com/msca_impartial",
      "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"),
@@ -103,7 +109,10 @@ def head(b, page, css):
     og_img = ""
     if OG_IMAGE:
         og_img = ('<meta property="og:image" content="%s%s">\n<meta property="og:image:width" content="%d">\n'
-                  '<meta property="og:image:height" content="%d">\n' % (SITE_URL, OG_IMAGE[0], OG_IMAGE[1], OG_IMAGE[2]))
+                  '<meta property="og:image:height" content="%d">\n<meta property="og:image:alt" content="%s">\n'
+                  % (SITE_URL, OG_IMAGE[0], OG_IMAGE[1], OG_IMAGE[2], b.e(OG_IMAGE[3])))
+    if page.get("cover"):  # Titelbild der Startseite früh laden
+        css = '<link rel="preload" as="image" href="%s" type="image/webp">\n' % TITLE_IMAGE + css
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         + ('<meta name="robots" content="noindex">\n' if NOINDEX else '')
@@ -146,32 +155,48 @@ def structured_data(page):
 
 
 def footer():
+    """Wie im Original: beiger Bereich (Projektname, Links, Kontakt, Symbole), darunter weiß EU-Banner und Hinweis."""
     social = "".join('<a href="%s" aria-label="%s"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">'
                      '<path d="%s"/></svg></a>' % (href, label, d) for label, href, d in SOCIAL)
     return (
-        '<footer class="site-footer imp-footer">\n'
-        '  <div class="page">\n'
-        '    <p class="name">' + PROJECT + '</p>\n'
-        '    <p class="links"><a href="https://www.uni-graz.at/en/">University of Graz</a> | <a href="' + SECTION_URL
+        '<footer class="imp-footer">\n'
+        '  <div class="imp-foot-main">\n'
+        '    <div class="page">\n'
+        '      <p class="name">' + PROJECT + '</p>\n'
+        '      <p class="links"><a href="https://www.uni-graz.at/en/">University of Graz</a> | <a href="' + SECTION_URL
         + '">Section Moral and Political Philosophy</a> | <a href="https://www.thomaspoelzler.com/">Thomas Pölzler</a></p>\n'
-        '    <p class="links"><a href="' + BASE + '/imprint">Imprint</a> | Contact: <a href="mailto:thomas.poelzler@uni-graz.at">'
+        '      <p class="links"><a href="' + BASE + '/imprint">Imprint</a> | Contact: <a class="mail" href="mailto:thomas.poelzler@uni-graz.at">'
         'thomas.poelzler(at)uni-graz.at</a>, Hilmgasse 4/I, 8010 Graz, Austria, +43 (0)316 380 – 7307</p>\n'
-        '    <p class="social">' + social + '</p>\n'
-        + ('    <p class="eu">' + EU_BANNER + '</p>\n' if EU_BANNER else '')
-        + '    <p class="funding">' + FUNDING + '</p>\n'
+        '      <p class="social">' + social + '</p>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '  <div class="imp-foot-eu">\n'
+        '    <div class="page">\n'
+        + ('      <p class="eu">' + EU_BANNER + '</p>\n' if EU_BANNER else '')
+        + '      <p class="funding">' + FUNDING + '</p>\n'
+        '    </div>\n'
         '  </div>\n'
         '</footer>\n'
     )
 
 
 def main_block(b, page, body):
-    sub = '<p class="hero-sub">%s</p>' % page["sub"] if page.get("sub") else ""
+    if page.get("cover"):
+        # Startseite: Titelbild über die ganze Fensterhöhe, Titel rechts, Pfeil nach unten zum Inhalt
+        hero = ('  <section class="hero cover">\n'
+                '    <div class="hero-text"><h1>%s</h1><span class="bar"></span><p class="hero-sub">%s</p></div>\n'
+                '    <a class="scroll-down" href="#content" aria-label="Scroll to content">%s</a>\n'
+                '  </section>\n') % (b.e(page["hero"]), page.get("sub", ""), CHEVRON)
+        cid = ' id="content"'
+    else:
+        hero = '  <section class="hero"><h1>%s</h1><span class="bar"></span></section>\n' % b.e(page["hero"])
+        cid = ''
     return (
         '<main id="main">\n'
-        '  <section class="hero%s"><h1>%s</h1><span class="bar"></span>%s</section>\n'
-        '  <div class="page content p-%s">\n%s  </div>\n'
+        '%s'
+        '  <div class="page content p-%s"%s>\n%s  </div>\n'
         '</main>\n'
-    ) % (" has-sub" if sub else "", b.e(page["hero"]), sub, b.slug(page["path"]), body)
+    ) % (hero, b.slug(page["path"]), cid, body)
 
 
 def pdf_links(body):
@@ -188,7 +213,7 @@ def build(b):
     """Schreibt die Seiten nach dist/ (b = Modul build). Gibt die Zeilen für _redirects zurück."""
     css = ('<link rel="stylesheet" href="/css/fonts.css">\n<link rel="stylesheet" href="/css/style.css">\n'
            '<link rel="stylesheet" href="/impartial/css/impartial.css">\n')
-    body_cls = "imp" + ("" if LOGO else " no-logo")
+    body_cls = "imp"
     for page in PAGES:
         body = pdf_links(open(os.path.join(PAGES_DIR, page["src"]), encoding="utf-8").read())
         doc = (head(b, page, css) + '<body class="%s">\n' % body_cls + b.chrome_top(page["path"], chrome())
@@ -199,7 +224,21 @@ def build(b):
     return [BASE + "/start " + BASE + " 301"]
 
 
+def lastmod(page):
+    """Datum der letzten Änderung der Inhaltsdatei laut Git (wie lastmod in build.py)."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.join(PAGES_DIR, page["src"])],
+                             cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return out or None
+    except OSError:
+        return None
+
+
 def sitemap_urls(b):
     if NOINDEX:
         return ""
-    return "".join("  <url><loc>%s%s</loc></url>\n" % (SITE_URL, p["path"]) for p in PAGES)
+    out = ""
+    for p in PAGES:
+        lm = lastmod(p)
+        out += "  <url><loc>%s%s</loc>%s</url>\n" % (SITE_URL, p["path"], "<lastmod>%s</lastmod>" % lm if lm else "")
+    return out

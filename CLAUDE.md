@@ -65,9 +65,25 @@ Impressum nach dem Muster der persönlichen Seite (Thomas ist Medieninhaber, Hos
   `NOINDEX`. Wird am Ende von `build_site` in `src/build.py` aufgerufen; Kopfleiste über `chrome_top(cur, site)`.
 - `src/impartial/pages/*.html` – Inhalte (start, project, people, publications, events, imprint).
   `href="pdf:Dateiname.pdf"` verlinkt auf `src/assets/files/papers/` der persönlichen Seite.
-- `src/assets/impartial/css/impartial.css` – Ergänzungen zu `style.css` (Untertitel im Titelbild, Fußzeile).
+- `src/assets/impartial/css/impartial.css` – Ergänzungen zu `style.css`: Farben (`--accent #938965`, `--beige #e8e5de`),
+  Titelbild der Startseite (`.hero.cover`), Überschriften 32 px, Fußzeile (`.imp-foot-main` beige, `.imp-foot-eu` weiß).
+- Bilder in `src/assets/impartial/img/`: `title.webp` (Justitia, Pixabay/NoName_13, mit 40 % Weiß überlagert),
+  `og-image.jpg` (Ausschnitt 1200 × 630 für geteilte Links), `favicon.png` (Waage, Vecteezy, 32 × 32),
+  `funded-by-the-eu.jpg` (EU-Banner). Logo oben links = `/img/logo-unigraz.png` der persönlichen Seite (gleiches Bild).
+  Schrift des Untertitels auf dem Titelbild: Oswald Light (`/fonts/oswald-latin-300-normal.woff2`, @fontsource/oswald, OFL).
 - Ausgabe: `dist/impartial.html`, `dist/impartial/*.html`; `/impartial/start` leitet auf `/impartial` weiter.
 - Suche: `data-site="thomaspoelzler.com/impartial"` am Suchformular (`site.js` liest es aus).
+- Seit 16.12.2026 fertig und in der Sitemap (`NOINDEX = False`); die persönliche Seite verlinkt auf `/impartial`.
+
+Gestaltung nach Screenshots des Originals (1440 × 1080 und 1280 × 800 px, ganze Seiten; auf ±1–2 px nachgemessen):
+Unterseiten mit beigem Titelbereich und schwarzem Titel (Maße wie bei der persönlichen Seite); Startseite mit Titelbild
+über die ganze Fensterhöhe, Titel 62 px, Untertitel Oswald 24/37 px #666 rechts (Feld ab 51,3 % der Textspalte, Balken
+23 px unter der Bildmitte), Pfeil nach unten. Überschriften 32 px, Abstand davor 44,9 px; Sonderfälle: People
+(`h2.near`, 35,9 px), Project (Abschnitt „People“ mit `p.lh30`, danach `h2.far`, 50,9 px). Fußzeile: Projektname
+Open Sans 20 px in Akzentfarbe, Links schwarz, X/Facebook schwarz in weißen Kreisen (40 px), darunter weißer Streifen
+mit EU-Banner (31,7 % der Textspalte) und Förderhinweis (Roboto 13,33 px, #b7b7b7). Für die Handy-Ansicht gab es
+keinen Screenshot des Originals: Titelbild der Startseite dort mit mittig gesetztem Text, Überschriften 24,6 px
+(beides eigene Lösung).
 
 Korrigiert gegenüber dem Original: Tippfehler (infomation, Toyko, Nobert, so called), „VOI“ eingeführt,
 Adresse Hilmgasse 4/I statt Attemsgasse 25/II, tote Links (Sektion, Justin Sytsma, Norbert Paulo – jetzt
@@ -77,26 +93,8 @@ Twitter-Link auf x.com. Bewusst unverändert (Thomas entscheidet später): Laufz
 Zukunftsform, „forthcoming“ beim Inquiry-Artikel (erschienen 2024), Funktion von Joanna Demaree-Cotton,
 Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
 
-**Offen (Stand 16.12.2026; im damaligen Chat waren Google-Server gesperrt):**
-1. Von der Google-Sites-Seite herunterladen und in `src/assets/impartial/img/` ablegen: Logo oben links
-   (`sitesv-images-rt/APXyLQdWuKszuvc…`, auch og:image), EU-Förderbanner der Fußzeile (`sitesv-images-rt/APXyLQed1w5shH8q…`,
-   w1280), Titelbild der Startseite (Pixabay, NoName_13; CSS-Hintergrund des Kopfbereichs), Favicon (Vecteezy).
-   Dann `LOGO`, `EU_BANNER`, `FAVICON`, `OG_IMAGE` in `src/impartial.py` setzen; die vorläufigen Regeln in
-   `impartial.css` (`.no-logo`, einfarbiges Titelbild `#4f5358`) ersetzen.
-2. Original mit Playwright bei 390, 768 und 1440 px aufnehmen und abgleichen: Farben (Akzent, Fußzeile), Schriften,
-   Kopfbereich der Unterseiten (Bild oder nur Titel?), Spalten (Schedule, Institutions, Supervisors), Größen in
-   der Fußzeile, Social-Symbole (Original: schwarze Google-Symbole; jetzt Simple Icons, CC0).
-3. Danach `NOINDEX = False` (Seiten kommen in die Sitemap) und auf der persönlichen Seite die Links zur
-   Projektseite (`src/pages/start.html`, `src/pages/projects.html`) auf `/impartial` umstellen.
-4. Thomas fragen, ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie unveröffentlicht
-   werden soll (geht nur im Google-Sites-Editor, also durch ihn).
-
-Bereits geprüft (2. Chat, 16.12.2026), damit niemand dieselben Sackgassen wiederholt: Die Bilder liegen nicht als
-eigene Dateien in Thomas’ Google Drive (dort nur die Site „IMPARTIAL“ selbst, nicht exportierbar). Die Bildadressen
-stehen jetzt unter `https://sites.google.com/sitesv-images-rt/APXyLQ…` (Kennungen ändern sich); WebFetch lädt sie nicht
-(Fehler bzw. Adresse zu lang), die Shell erreicht keine Google-Server, Claude in Chrome war nicht verbunden.
-Mögliche Wege: Claude in Chrome am Computer, Freigabe der Domains `sites.google.com`, `*.googleusercontent.com`,
-`*.gstatic.com`, `fonts.googleapis.com` in den claude.ai-Einstellungen, oder Thomas schickt die Bilder als Anhang.
+Offen (am 16.12.2026 gefragt): ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie
+unveröffentlicht werden soll (geht nur im Google-Sites-Editor, also durch Thomas). Antwort hier nachtragen.
 
 ## Publikation hinzufügen
 
