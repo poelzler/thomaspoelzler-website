@@ -375,30 +375,16 @@ def build_site():
     doc = re.sub(r'<link rel="canonical"[^>]*>\n', '<meta name="robots" content="noindex">\n', doc)
     doc = re.sub(r'<meta property="og:url"[^>]*>\n', "", doc)
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(doc)
-    # Projektseite IMPARTIAL unter /impartial (eigene Inhalte und Fußzeile, gleiche Kopfleiste)
+    # Projektseite IMPARTIAL: Kopie unter /impartial (bis zur Umstellung) bzw. Weiterleitungen auf msca-impartial.eu;
+    # die Fassung für die eigene Domain entsteht am Ende in dist-impartial/ (src/impartial.py)
     import impartial
     imp_redirects = impartial.build(sys.modules[__name__])
-    # Versionsnummer an CSS/JS anhängen, damit Browser nach Änderungen sofort die neue Datei laden
-    import hashlib
-    ver = {}
-    for rel in ("css/style.css", "css/fonts.css", "js/site.js", "impartial/css/impartial.css"):
-        ver["/" + rel] = hashlib.md5(open(os.path.join(OUT, rel), "rb").read()).hexdigest()[:8]
-    for dp, _, fs in os.walk(OUT):
-        for f in fs:
-            if f.endswith(".html"):
-                fp = os.path.join(dp, f)
-                t = open(fp, encoding="utf-8").read()
-                t2 = t
-                for url, v in ver.items():
-                    t2 = t2.replace('"' + url + '"', '"' + url + "?v=" + v + '"')
-                if t2 != t:
-                    open(fp, "w", encoding="utf-8").write(t2)
+    version_assets(OUT, ["css/style.css", "css/fonts.css", "js/site.js", "impartial/css/impartial.css"])
     # Weiterleitungen und Sitemap für Cloudflare Pages
     open(os.path.join(OUT, "_redirects"), "w").write("/start / 301\n/research/publications /research/papers 301\n/research/publications.html /research/papers 301\n/research/papers/* /research/papers 301\n/research/public-philosophy /research/outreach 301\n/files/papers/P%C3%B6lzler%20(2026)%20-%20War%20es%20falsch%20miteinander%20zu%20schlafen%20Jonathan%20Haidt%20hat%20%C3%BCber%20die%20Macht%20der%20Moral%20geschrieben.pdf /files/papers/P%C3%B6lzler%20(2026)%20-%20War%20es%20falsch,%20miteinander%20zu%20schlafen%20Jonathan%20Haidt%20hat%20%C3%BCber%20die%20Macht%20der%20Moral%20geschrieben.pdf 301\n/files/Poelzler_Moral_Reality_Sample_Chapter.pdf /files/books/P%C3%B6lzler%20(2018)%20-%20Moral%20Reality%20and%20the%20Empirical%20Sciences.pdf 301\n")
     open(os.path.join(OUT, "_redirects"), "a").write("".join(r + "\n" for r in imp_redirects))
     urls = "".join("  <url><loc>%s%s</loc>%s</url>\n" % (SITE_URL, p["path"], "<lastmod>%s</lastmod>" % lastmod(p) if lastmod(p) else "")
                    for p in PAGES)
-    urls += impartial.sitemap_urls(sys.modules[__name__])
     # Alte Adressen der Kurs-PDFs (früher mit „Syllabus “ am Anfang des Dateinamens) weiterleiten
     from urllib.parse import quote
     red = ""
@@ -423,10 +409,31 @@ def build_site():
     open(os.path.join(OUT, "_headers"), "w").write(
         "https://thomaspoelzler.pages.dev/*\n  X-Robots-Tag: noindex\n"
         "https://:version.thomaspoelzler.pages.dev/*\n  X-Robots-Tag: noindex\n"
-        + ("/impartial\n  X-Robots-Tag: noindex\n/impartial/*\n  X-Robots-Tag: noindex\n" if impartial.NOINDEX else ""))
+        + ("/impartial\n  X-Robots-Tag: noindex\n/impartial/*\n  X-Robots-Tag: noindex\n" if impartial.SUBFOLDER else ""))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE_URL)
+    impartial.build_domain(sys.modules[__name__])
+
+
+def version_assets(out, rels):
+    """Hängt an CSS/JS eine Versionsnummer an (?v=…), damit Browser nach Änderungen sofort die neue Datei laden."""
+    import hashlib
+    ver = {}
+    for rel in rels:
+        fp = os.path.join(out, rel)
+        if os.path.exists(fp):
+            ver["/" + rel] = hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]
+    for dp, _, fs in os.walk(out):
+        for f in fs:
+            if f.endswith(".html"):
+                fp = os.path.join(dp, f)
+                t = open(fp, encoding="utf-8").read()
+                t2 = t
+                for url, v in ver.items():
+                    t2 = t2.replace('"' + url + '"', '"' + url + "?v=" + v + '"')
+                if t2 != t:
+                    open(fp, "w", encoding="utf-8").write(t2)
 
 
 def b64(path):

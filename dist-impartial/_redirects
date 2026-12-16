@@ -1,0 +1,3 @@
+/start / 301
+/impartial / 301
+/impartial/* /:splat 301

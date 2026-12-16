@@ -1,66 +1,100 @@
-"""IMPARTIAL-Projektseite unter www.thomaspoelzler.com/impartial.
+"""IMPARTIAL-Projektseite: eigene Domain msca-impartial.eu, bis zur Umstellung zusätzlich unter
+www.thomaspoelzler.com/impartial.
 
 Nachbau der bisherigen Google-Sites-Seite sites.google.com/view/msca-project-impartial (Stand 12/2026).
 Kopfleiste, Menü, Umbruchpunkte und Skript wie bei der persönlichen Seite (build.py, css/style.css,
 js/site.js); eigene Inhalte (src/impartial/pages/), eigene Fußzeile und Ergänzungen in
 src/assets/impartial/css/impartial.css. Wird von build.py (build_site) aufgerufen.
 
+Aus denselben Quellen entstehen zwei Fassungen, die sich nur in den Adressen unterscheiden:
+- dist-impartial/  für die eigene Domain (eigenes Cloudflare-Pages-Projekt mit Ausgabeordner dist-impartial),
+- dist/impartial*  Kopie unter thomaspoelzler.com/impartial (SUBFOLDER = True, immer noindex);
+                   mit SUBFOLDER = False leiten diese Adressen stattdessen auf die Domain weiter.
+
 In den Inhaltsdateien wird href="pdf:Dateiname.pdf" zum Link auf die PDF-Datei in
-src/assets/files/papers/ der persönlichen Seite.
+src/assets/files/papers/ der persönlichen Seite und @SITE@ zum Link auf die Startseite (Impressum).
 """
 import json
 import os
 import re
+import shutil
 import subprocess
 from urllib.parse import quote
 
-BASE = "/impartial"            # Adresse der Startseite; alle internen Links beginnen damit
-SITE_URL = "https://www.thomaspoelzler.com"
+PERSONAL_URL = "https://www.thomaspoelzler.com"   # persönliche Seite: PDFs, Person in den strukturierten Daten
+DOMAIN = "msca-impartial.eu"                       # eigene Domain (Thomas, 12/2026 bei Spaceship registriert)
 
-# True: Seiten nicht in Suchmaschinen und nicht in der Sitemap. Thomas’ Wunsch (16.12.2026): erst umstellen, wenn die
-# Domain geklärt ist; bis dahin bleibt die Google-Sites-Seite die offizielle Projektseite.
+# True: Seiten der Domain nicht in Suchmaschinen und nicht in der Sitemap. Thomas’ Wunsch (16.12.2026): erst umstellen,
+# wenn die Domain eingerichtet ist; bis dahin bleibt die Google-Sites-Seite die offizielle Projektseite.
 NOINDEX = True
+# True: zusätzlich Kopie unter thomaspoelzler.com/impartial (immer noindex). False (nach der Umstellung): die alten
+# Adressen thomaspoelzler.com/impartial/... leiten auf dieselbe Seite der Domain weiter.
+SUBFOLDER = True
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(ROOT, "assets")
 PAGES_DIR = os.path.join(ROOT, "impartial", "pages")
-PAPERS_DIR = os.path.join(ROOT, "assets", "files", "papers")
+PAPERS_DIR = os.path.join(ASSETS, "files", "papers")
+OUT_DOMAIN = os.path.join(ROOT, "..", "dist-impartial")
+
+# base: Adresse der Startseite ohne „/“ am Ende (alle internen Links beginnen damit);
+# assets: Ordner von impartial.css und den eigenen Bildern; host: Adresse ohne https:// (Suche, Impressum)
+TARGETS = {
+    "domain": {"base": "", "site_url": "https://" + DOMAIN, "assets": "", "host": DOMAIN},
+    "sub": {"base": "/impartial", "site_url": PERSONAL_URL, "assets": "/impartial", "host": "thomaspoelzler.com/impartial"},
+}
+T = TARGETS["domain"]   # Fassung, die gerade gebaut wird (use)
+
+
+def use(name):
+    global T
+    T = TARGETS[name]
+
+
+def path(rel):
+    """Adresse einer Seite in der aktuellen Fassung; rel "" = Startseite, sonst z. B. "/project"."""
+    return (T["base"] + rel) or "/"
+
+
+def home_url():
+    return T["site_url"] + path("")
+
+
+def noindex():
+    return NOINDEX or T is TARGETS["sub"]
+
 
 PROJECT = "MSCA Project Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance"
 
-NAV = [
-    ("Start", BASE, []),
-    ("Project", BASE + "/project", []),
-    ("People", BASE + "/people", []),
-    ("Publications", BASE + "/publications", []),
-    ("Events", BASE + "/events", []),
-]
+NAV = [("Start", ""), ("Project", "/project"), ("People", "/people"), ("Publications", "/publications"), ("Events", "/events")]
 
 # Seitentitel wie bei Google Sites („IMPARTIAL - Project“ usw.)
 PAGES = [
-    {"path": BASE, "src": "start.html", "hero": "IMPARTIAL", "cover": True,
+    {"rel": "", "src": "start.html", "hero": "IMPARTIAL", "cover": True,
      "sub": "MSCA Project Making Morality Impartial<br>An Experimental Investigation of the Veil of Ignorance",
      "title": "IMPARTIAL",
      "description": "IMPARTIAL (Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance) is a Marie Skłodowska-Curie project at the University of Graz."},
-    {"path": BASE + "/project", "src": "project.html", "hero": "Project", "title": "IMPARTIAL - Project",
+    {"rel": "/project", "src": "project.html", "hero": "Project", "title": "IMPARTIAL - Project",
      "description": "Aims, people, institutions and schedule of the MSCA project IMPARTIAL, an experimental investigation of the veil of ignorance thought experiment."},
-    {"path": BASE + "/people", "src": "people.html", "hero": "People", "title": "IMPARTIAL - People",
+    {"rel": "/people", "src": "people.html", "hero": "People", "title": "IMPARTIAL - People",
      "description": "Principal investigator, supervisors and collaborators of the MSCA project IMPARTIAL on the veil of ignorance (University of Graz)."},
-    {"path": BASE + "/publications", "src": "publications.html", "hero": "Publications", "title": "IMPARTIAL - Publications",
-     "description": "Journal articles, groundwork papers, study registrations and data of the MSCA project IMPARTIAL on the veil of ignorance."},
-    {"path": BASE + "/events", "src": "events.html", "hero": "Events", "title": "IMPARTIAL - Events",
+    {"rel": "/publications", "src": "publications.html", "hero": "Publications", "title": "IMPARTIAL - Publications",
+     "description": "Journal articles, essays for the general public, groundwork papers, study registrations and data of the MSCA project IMPARTIAL on the veil of ignorance."},
+    {"rel": "/events", "src": "events.html", "hero": "Events", "title": "IMPARTIAL - Events",
      "description": "Workshop, conference, public event and presentations of the MSCA project IMPARTIAL on the veil of ignorance."},
-    {"path": BASE + "/imprint", "src": "imprint.html", "hero": "Imprint", "title": "IMPARTIAL - Imprint",
+    {"rel": "/imprint", "src": "imprint.html", "hero": "Imprint", "title": "IMPARTIAL - Imprint",
      "description": "Imprint and data protection declaration of the website of the MSCA project IMPARTIAL (University of Graz)."},
 ]
 
 # Bilder aus dem Original (12/2026 von Thomas geschickt): Logo der Uni Graz (dieselbe Datei wie auf der
 # persönlichen Seite), EU-Banner, Favicon (Waage, Vecteezy), Titelbild der Startseite (Justitia, Pixabay/NoName_13,
 # in impartial.css); og-image.jpg ist ein Ausschnitt des Titelbilds für geteilte Links.
+# Pfade der eigenen Bilder relativ zum Ordner T["assets"].
 LOGO = '<img class="logo" src="/img/logo-unigraz.png" width="52" height="44" alt="University of Graz">'
-EU_BANNER = '<img src="/impartial/img/funded-by-the-eu.jpg" width="1280" height="260" alt="Funded by the European Union" loading="lazy">'
-FAVICON = '<link rel="icon" href="/impartial/img/favicon.png" type="image/png" sizes="32x32">'
-OG_IMAGE = ("/impartial/img/og-image.jpg", 1200, 630, "Statue of Lady Justice holding scales")
-TITLE_IMAGE = "/impartial/img/title.webp"
+EU_BANNER = '<img src="%s/img/funded-by-the-eu.jpg" width="1280" height="260" alt="Funded by the European Union" loading="lazy">'
+FAVICON = '<link rel="icon" href="%s/img/favicon.png" type="image/png" sizes="32x32">'
+OG_IMAGE = ("/img/og-image.jpg", 1200, 630, "Statue of Lady Justice holding scales")
+TITLE_IMAGE = "/img/title.webp"
 
 # Pfeil nach unten am Titelbild der Startseite (wie bei Google Sites)
 CHEVRON = ('<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false">'
@@ -80,75 +114,82 @@ FUNDING = ("Funded by the European Union. Views and opinions expressed are howev
 
 SECTION_URL = "https://philosophie-gewi.uni-graz.at/en/sections/moral-and-political-philosophy/"
 
-PERSON_REF = {"@id": SITE_URL + "/#person"}
-PROJECT_LD = {
-    "@type": "ResearchProject",
-    "@id": SITE_URL + BASE + "#project",
-    "name": "IMPARTIAL",
-    "alternateName": "Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance",
-    "url": SITE_URL + BASE,
-    "description": "Marie Skłodowska-Curie project investigating the veil of ignorance thought experiment with the methods of experimental philosophy.",
-    "funder": {"@type": "Organization", "name": "European Union"},
-    "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Graz", "url": "https://www.uni-graz.at/en/"},
-    "member": [{"@type": "Person", "@id": SITE_URL + "/#person", "name": "Thomas Pölzler", "url": SITE_URL + "/"}],
-}
+PERSON_REF = {"@id": PERSONAL_URL + "/#person"}
+
+
+def project_ld():
+    return {
+        "@type": "ResearchProject",
+        "@id": home_url() + "#project",
+        "name": "IMPARTIAL",
+        "alternateName": "Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance",
+        "url": home_url(),
+        "description": "Marie Skłodowska-Curie project investigating the veil of ignorance thought experiment with the methods of experimental philosophy.",
+        "funder": {"@type": "Organization", "name": "European Union"},
+        "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Graz", "url": "https://www.uni-graz.at/en/"},
+        "member": [{"@type": "Person", "@id": PERSONAL_URL + "/#person", "name": "Thomas Pölzler", "url": PERSONAL_URL + "/"}],
+    }
 
 
 def chrome():
     return {
-        "nav": NAV,
-        "home": BASE,
-        "logo": LOGO or "",
+        "nav": [(label, path(rel), []) for label, rel in NAV],
+        "home": path(""),
+        "logo": LOGO,
         "brand": "IMPARTIAL",
         "drawer_title": "IMPARTIAL",
-        "search_site": "thomaspoelzler.com" + BASE,
+        "search_site": T["host"],
     }
 
 
-def head(b, page, css):
-    url = SITE_URL + page["path"]
-    og_img = ""
-    if OG_IMAGE:
-        og_img = ('<meta property="og:image" content="%s%s">\n<meta property="og:image:width" content="%d">\n'
-                  '<meta property="og:image:height" content="%d">\n<meta property="og:image:alt" content="%s">\n'
-                  % (SITE_URL, OG_IMAGE[0], OG_IMAGE[1], OG_IMAGE[2], b.e(OG_IMAGE[3])))
+def css_links():
+    return ('<link rel="stylesheet" href="/css/fonts.css">\n<link rel="stylesheet" href="/css/style.css">\n'
+            '<link rel="stylesheet" href="%s/css/impartial.css">\n' % T["assets"])
+
+
+def head(b, page, css, ld=True):
+    url = T["site_url"] + path(page["rel"])
+    og_img = ('<meta property="og:image" content="%s%s%s">\n<meta property="og:image:width" content="%d">\n'
+              '<meta property="og:image:height" content="%d">\n<meta property="og:image:alt" content="%s">\n'
+              % (T["site_url"], T["assets"], OG_IMAGE[0], OG_IMAGE[1], OG_IMAGE[2], b.e(OG_IMAGE[3])))
     if page.get("cover"):  # Titelbild der Startseite früh laden
-        css = '<link rel="preload" as="image" href="%s" type="image/webp">\n' % TITLE_IMAGE + css
+        css = '<link rel="preload" as="image" href="%s%s" type="image/webp">\n' % (T["assets"], TITLE_IMAGE) + css
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        + ('<meta name="robots" content="noindex">\n' if NOINDEX else '')
+        + ('<meta name="robots" content="noindex">\n' if noindex() else '')
         + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>%s</title>\n<meta name="description" content="%s">\n'
         '<meta name="author" content="Thomas Pölzler">\n'
-        '%s'
+        '%s\n'
         '<link rel="canonical" href="%s">\n'
         '<meta property="og:site_name" content="IMPARTIAL">\n<meta property="og:locale" content="en_US">\n'
         '<meta property="og:title" content="%s">\n<meta property="og:type" content="website">\n'
         '<meta property="og:url" content="%s">\n<meta property="og:description" content="%s">\n'
         '%s'
-        '<meta name="twitter:card" content="%s">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
         '%s%s</head>\n'
-    ) % (b.e(page["title"]), b.e(page["description"]), (FAVICON + "\n") if FAVICON else "", url,
-         b.e(page["title"]), url, b.e(page["description"]), og_img,
-         "summary_large_image" if OG_IMAGE else "summary", css, structured_data(page))
+    ) % (b.e(page["title"]), b.e(page["description"]), FAVICON % T["assets"], url,
+         b.e(page["title"]), url, b.e(page["description"]), og_img, css, structured_data(page) if ld else "")
 
 
 def structured_data(page):
-    url = SITE_URL + page["path"]
-    if page["path"] == BASE:
+    url = T["site_url"] + path(page["rel"])
+    website = home_url() + "#website"
+    project = project_ld()
+    if page["rel"] == "":
         graph = [
-            {"@type": "WebSite", "@id": SITE_URL + BASE + "#website", "url": url, "name": "IMPARTIAL",
+            {"@type": "WebSite", "@id": website, "url": url, "name": "IMPARTIAL",
              "inLanguage": "en", "publisher": PERSON_REF},
             {"@type": "WebPage", "@id": url, "url": url, "name": page["title"], "description": page["description"],
-             "about": {"@id": PROJECT_LD["@id"]}, "isPartOf": {"@id": SITE_URL + BASE + "#website"}},
-            PROJECT_LD,
+             "about": {"@id": project["@id"]}, "isPartOf": {"@id": website}},
+            project,
         ]
     else:
         graph = [
             {"@type": "WebPage", "@id": url, "url": url, "name": page["title"], "description": page["description"],
-             "about": {"@id": PROJECT_LD["@id"]}, "isPartOf": {"@id": SITE_URL + BASE + "#website"}},
+             "about": {"@id": project["@id"]}, "isPartOf": {"@id": website}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "IMPARTIAL", "item": SITE_URL + BASE},
+                {"@type": "ListItem", "position": 1, "name": "IMPARTIAL", "item": home_url()},
                 {"@type": "ListItem", "position": 2, "name": page["hero"], "item": url}]},
         ]
     return '<script type="application/ld+json">%s</script>\n' % json.dumps(
@@ -166,15 +207,15 @@ def footer():
         '      <p class="name">' + PROJECT + '</p>\n'
         '      <p class="links"><a href="https://www.uni-graz.at/en/">University of Graz</a> | <a href="' + SECTION_URL
         + '">Section Moral and Political Philosophy</a> | <a href="https://www.thomaspoelzler.com/">Thomas Pölzler</a></p>\n'
-        '      <p class="links"><a href="' + BASE + '/imprint">Imprint</a> | Contact: <a class="mail" href="mailto:thomas.poelzler@uni-graz.at">'
+        '      <p class="links"><a href="' + path("/imprint") + '">Imprint</a> | Contact: <a class="mail" href="mailto:thomas.poelzler@uni-graz.at">'
         'thomas.poelzler(at)uni-graz.at</a>, Hilmgasse 4/I, 8010 Graz, Austria, +43 (0)316 380 – 7307</p>\n'
         '      <p class="social">' + social + '</p>\n'
         '    </div>\n'
         '  </div>\n'
         '  <div class="imp-foot-eu">\n'
         '    <div class="page">\n'
-        + ('      <p class="eu">' + EU_BANNER + '</p>\n' if EU_BANNER else '')
-        + '      <p class="funding">' + FUNDING + '</p>\n'
+        '      <p class="eu">' + EU_BANNER % T["assets"] + '</p>\n'
+        '      <p class="funding">' + FUNDING + '</p>\n'
         '    </div>\n'
         '  </div>\n'
         '</footer>\n'
@@ -192,37 +233,95 @@ def main_block(b, page, body):
     else:
         hero = '  <section class="hero"><h1>%s</h1><span class="bar"></span></section>\n' % b.e(page["hero"])
         cid = ''
+    # Klassennamen in beiden Fassungen gleich (p-impartial, p-impartial-project …), damit impartial.css überall greift
+    cls = "impartial" + page["rel"].replace("/", "-")
     return (
         '<main id="main">\n'
         '%s'
         '  <div class="page content p-%s"%s>\n%s  </div>\n'
         '</main>\n'
-    ) % (hero, b.slug(page["path"]), cid, body)
+    ) % (hero, cls, cid, body)
 
 
-def pdf_links(body):
-    """href="pdf:Datei.pdf" -> Link auf die PDF-Datei der persönlichen Seite (muss vorhanden sein)."""
+def fill(body):
+    """href="pdf:Datei.pdf" -> Link auf die PDF-Datei der persönlichen Seite (muss vorhanden sein);
+    @SITE@ -> Link auf die Startseite der aktuellen Fassung."""
     def repl(m):
         fn = m.group(1)
         if not os.path.exists(os.path.join(PAPERS_DIR, fn)):
             raise SystemExit("IMPARTIAL: PDF fehlt in src/assets/files/papers/: " + fn)
-        return 'href="%s/files/papers/%s"' % (SITE_URL, quote(fn))
-    return re.sub(r'href="pdf:([^"]+)"', repl, body)
+        return 'href="%s/files/papers/%s"' % (PERSONAL_URL, quote(fn))
+    body = re.sub(r'href="pdf:([^"]+)"', repl, body)
+    return body.replace("@SITE@", '<a href="%s">%s</a>' % (home_url(), T["host"]))
+
+
+def page_doc(b, page, body, ld=True):
+    return (head(b, page, css_links(), ld) + '<body class="imp">\n' + b.chrome_top(path(page["rel"]), chrome())
+            + main_block(b, page, body) + footer() + '<script src="/js/site.js" defer></script>\n</body>\n</html>\n')
+
+
+def write_pages(b, out):
+    for page in PAGES:
+        body = fill(open(os.path.join(PAGES_DIR, page["src"]), encoding="utf-8").read())
+        dest = os.path.join(out, b.out_file(path(page["rel"])))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, "w", encoding="utf-8").write(page_doc(b, page, body))
 
 
 def build(b):
-    """Schreibt die Seiten nach dist/ (b = Modul build). Gibt die Zeilen für _redirects zurück."""
-    css = ('<link rel="stylesheet" href="/css/fonts.css">\n<link rel="stylesheet" href="/css/style.css">\n'
-           '<link rel="stylesheet" href="/impartial/css/impartial.css">\n')
-    body_cls = "imp"
-    for page in PAGES:
-        body = pdf_links(open(os.path.join(PAGES_DIR, page["src"]), encoding="utf-8").read())
-        doc = (head(b, page, css) + '<body class="%s">\n' % body_cls + b.chrome_top(page["path"], chrome())
-               + main_block(b, page, body) + footer() + '<script src="/js/site.js" defer></script>\n</body>\n</html>\n')
-        dest = os.path.join(b.OUT, b.out_file(page["path"]))
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        open(dest, "w", encoding="utf-8").write(doc)
-    return [BASE + "/start " + BASE + " 301"]
+    """Fassung unter thomaspoelzler.com/impartial (in dist/, b = Modul build). Gibt die Zeilen für dist/_redirects zurück."""
+    use("sub")
+    if not SUBFOLDER:
+        # nach der Umstellung: nur noch Weiterleitungen; CSS und Bilder (von build.py aus src/assets kopiert) entfernen
+        shutil.rmtree(os.path.join(b.OUT, "impartial"), ignore_errors=True)
+        return ["/impartial https://%s/ 301" % DOMAIN, "/impartial/* https://%s/:splat 301" % DOMAIN]
+    write_pages(b, b.OUT)
+    return [path("/start") + " " + path("") + " 301"]
+
+
+def build_domain(b):
+    """Fassung für die eigene Domain: vollständige Seite in dist-impartial/ (eigenes Cloudflare-Pages-Projekt)."""
+    use("domain")
+    out = OUT_DOMAIN
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    # Schriften, Grund-CSS, Skript und Uni-Logo der persönlichen Seite; eigene CSS-Datei und Bilder
+    shutil.copytree(os.path.join(ASSETS, "fonts"), os.path.join(out, "fonts"))
+    shutil.copytree(os.path.join(ASSETS, "impartial", "img"), os.path.join(out, "img"))
+    for src, dst in (("css/fonts.css", "css/fonts.css"), ("css/style.css", "css/style.css"),
+                     ("impartial/css/impartial.css", "css/impartial.css"), ("js/site.js", "js/site.js"),
+                     ("img/logo-unigraz.png", "img/logo-unigraz.png"), ("img/header.svg", "img/header.svg")):
+        os.makedirs(os.path.dirname(os.path.join(out, dst)), exist_ok=True)
+        shutil.copy2(os.path.join(ASSETS, src), os.path.join(out, dst))
+    write_pages(b, out)
+    # Fehlerseite: ohne sie würde Cloudflare Pages bei unbekannten Adressen die Startseite ausliefern
+    nf = {"rel": "/404", "hero": "Page not found", "title": "IMPARTIAL - Page not found",
+          "description": "This page could not be found."}
+    body = ('    <p>Sorry, the page you requested could not be found.</p>\n'
+            '    <p>&gt; <a href="/">Back to the start page</a></p>\n')
+    doc = page_doc(b, nf, body, ld=False)
+    doc = re.sub(r'<link rel="canonical"[^>]*>\n', '' if noindex() else '<meta name="robots" content="noindex">\n', doc)
+    doc = re.sub(r'<meta property="og:url"[^>]*>\n', "", doc)
+    doc = doc.replace(' aria-current="page"', "").replace(' class="current"', "")
+    open(os.path.join(out, "404.html"), "w", encoding="utf-8").write(doc)
+    # Weiterleitungen (auch falls jemand die Pfade der alten Fassung /impartial/... an die Domain hängt)
+    open(os.path.join(out, "_redirects"), "w").write("/start / 301\n/impartial / 301\n/impartial/* /:splat 301\n")
+    # pages.dev-Adressen nie in Suchmaschinen; bis zur Umstellung die ganze Seite nicht
+    open(os.path.join(out, "_headers"), "w").write(
+        "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        + ("/*\n  X-Robots-Tag: noindex\n" if NOINDEX else ""))
+    robots = "User-agent: *\nAllow: /\n"
+    if not NOINDEX:
+        urls = ""
+        for p in PAGES:
+            lm = lastmod(p)
+            urls += "  <url><loc>%s%s</loc>%s</url>\n" % (T["site_url"], path(p["rel"]), "<lastmod>%s</lastmod>" % lm if lm else "")
+        open(os.path.join(out, "sitemap.xml"), "w").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
+        robots += "Sitemap: %s/sitemap.xml\n" % T["site_url"]
+    open(os.path.join(out, "robots.txt"), "w").write(robots)
+    b.version_assets(out, ["css/style.css", "css/fonts.css", "js/site.js", "css/impartial.css"])
 
 
 def lastmod(page):
@@ -233,13 +332,3 @@ def lastmod(page):
         return out or None
     except OSError:
         return None
-
-
-def sitemap_urls(b):
-    if NOINDEX:
-        return ""
-    out = ""
-    for p in PAGES:
-        lm = lastmod(p)
-        out += "  <url><loc>%s%s</loc>%s</url>\n" % (SITE_URL, p["path"], "<lastmod>%s</lastmod>" % lm if lm else "")
-    return out

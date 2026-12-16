@@ -32,6 +32,7 @@ Kommunikation mit Thomas: Deutsch, kurz, ohne Fachjargon, ohne typische KI-Flosk
   - `img/papers/<slug>.jpg` – Vorschaubilder (nur für die abgeschalteten Einzelseiten), erzeugt mit `python3 src/make_thumbs.py`
     (nimmt `src/covers/<slug>.pdf`, falls vorhanden, sonst die erste PDF-Seite).
 - `dist/` – fertige Website (wird committet; Cloudflare Pages liefert sie aus, ohne Build-Befehl).
+- `dist-impartial/` – fertige IMPARTIAL-Projektseite für msca-impartial.eu (eigenes Cloudflare-Pages-Projekt, siehe unten).
 - `dist/_redirects` (Weiterleitungen alter Adressen) und `dist/_headers` werden in `src/build.py`
   (`build_site`) geschrieben. Die `noindex`-Regeln für `*.pages.dev` müssen bleiben. `SITE_URL` ist `https://www.thomaspoelzler.com`.
 - `cv/CV_Thomas_Poelzler.docx` – **Hauptdatei des Lebenslaufs** (immer diese bearbeiten).
@@ -54,29 +55,49 @@ Kommunikation mit Thomas: Deutsch, kurz, ohne Fachjargon, ohne typische KI-Flosk
 Gestaltung: Überschriften/Fußzeile `--accent #947979`, grauer Text `--grey #6a6a6a`.
 Englische Seiten: Anführungszeichen “…”, deutsche Titel „…“.
 
-## IMPARTIAL-Projektseite (/impartial)
+## IMPARTIAL-Projektseite (msca-impartial.eu, bis zur Umstellung auch /impartial)
 
-Nachbau der Google-Sites-Seite `sites.google.com/view/msca-project-impartial` (MSCA-Projekt IMPARTIAL)
-unter `https://www.thomaspoelzler.com/impartial`, Wunsch von Thomas (12/2026): Inhalt 1:1 mit korrigierten
-Fehlern, Menü und Umbruchpunkte wie bei thomaspoelzler.com („IMPARTIAL“ grau oben links), keine Google-Dienste,
-Impressum nach dem Muster der persönlichen Seite (Thomas ist Medieninhaber, Hosting Cloudflare).
+Nachbau der Google-Sites-Seite `sites.google.com/view/msca-project-impartial` (MSCA-Projekt IMPARTIAL),
+Wunsch von Thomas (12/2026): Inhalt 1:1 mit korrigierten Fehlern, Menü und Umbruchpunkte wie bei thomaspoelzler.com
+(„IMPARTIAL“ grau oben links), keine Google-Dienste, Impressum nach dem Muster der persönlichen Seite (Thomas ist
+Medieninhaber, Hosting Cloudflare).
+
+Adresse: eigene Domain `msca-impartial.eu` (Thomas, 16.12.2026 bei Spaceship für 10 Jahre registriert; Cloudflare Registrar
+kann keine .eu-Domains). Vorgesehene Einrichtung: Domain als Zone in Thomas’ Cloudflare-Konto (Free), Nameserver bei Spaceship
+auf Cloudflare umgestellt, zweites Cloudflare-Pages-Projekt (Vorschlag `msca-impartial`) aus diesem Repository, Branch `main`,
+kein Build-Befehl, Ausgabeordner `dist-impartial`, eigene Domain `msca-impartial.eu` (www optional, Weiterleitung auf ohne www).
+Beide Pages-Projekte bauen bei jedem Push; jedes liefert nur seinen Ordner aus.
+
+`src/impartial.py` baut aus denselben Quellen zwei Fassungen, die sich nur in den Adressen unterscheiden (`TARGETS`):
+- `dist-impartial/` – Seiten im Wurzelverzeichnis (`/`, `/project` …), eigene Kopien von CSS, Schriften, Skript und Bildern
+  (`/css/impartial.css`, `/img/…`), `404.html`, `_redirects` (`/start`, alte `/impartial/…`-Pfade), `_headers`
+  (`noindex` für `*.pages.dev` immer, für alles solange `NOINDEX = True`), `robots.txt`; Sitemap erst mit `NOINDEX = False`.
+- `dist/impartial.html`, `dist/impartial/*.html` – Kopie unter thomaspoelzler.com/impartial, solange `SUBFOLDER = True`
+  (immer `noindex`, nicht in der Sitemap der persönlichen Seite).
+- Umstellung (erst wenn Thomas es sagt und die Domain läuft): `NOINDEX = False`; `SUBFOLDER = False` (dann leiten
+  `/impartial` und `/impartial/*` per `dist/_redirects` auf dieselbe Seite der Domain weiter); Links in `src/pages/start.html`
+  und `src/pages/projects.html` von Google Sites auf `https://msca-impartial.eu/`; Thomas nimmt die Google-Sites-Seite offline
+  und ändert die Links in den Profilen auf X und Facebook.
 
 - `src/impartial.py` – Seitenliste, Menü, Kopf, Fußzeile, Bilder (`LOGO`, `EU_BANNER`, `FAVICON`, `OG_IMAGE`),
-  `NOINDEX`. Wird am Ende von `build_site` in `src/build.py` aufgerufen; Kopfleiste über `chrome_top(cur, site)`.
+  `DOMAIN`, `NOINDEX`, `SUBFOLDER`. `build()` (Kopie in dist/) wird in `build_site` in `src/build.py` aufgerufen,
+  `build_domain()` am Ende von `build_site`; Kopfleiste über `chrome_top(cur, site)`, Versionsnummern über `version_assets`.
 - `src/impartial/pages/*.html` – Inhalte (start, project, people, publications, events, imprint).
-  `href="pdf:Dateiname.pdf"` verlinkt auf `src/assets/files/papers/` der persönlichen Seite.
+  `href="pdf:Dateiname.pdf"` verlinkt (absolut) auf `src/assets/files/papers/` der persönlichen Seite;
+  `@SITE@` (Impressum) wird zum Link auf die Startseite der jeweiligen Fassung.
+  Publications, Abschnitt „Science to Public“ (12/2026, Wunsch von Thomas): Einträge im Format der Homepage
+  (Titel als Link aufs PDF, darunter Medium kursiv und Jahr), neueste zuerst.
 - `src/assets/impartial/css/impartial.css` – Ergänzungen zu `style.css`: Farben (`--accent #938965`, `--beige #e8e5de`),
   Titelbild der Startseite (`.hero.cover`), Überschriften 32 px, Fußzeile (`.imp-foot-main` beige, `.imp-foot-eu` weiß).
 - Bilder in `src/assets/impartial/img/`: `title.webp` (Justitia, Pixabay/NoName_13, mit 40 % Weiß überlagert),
   `og-image.jpg` (Ausschnitt 1200 × 630 für geteilte Links), `favicon.png` (Waage, Vecteezy, 32 × 32),
   `funded-by-the-eu.jpg` (EU-Banner). Logo oben links = `/img/logo-unigraz.png` der persönlichen Seite (gleiches Bild).
   Schrift des Untertitels auf dem Titelbild: Oswald Light (`/fonts/oswald-latin-300-normal.woff2`, @fontsource/oswald, OFL).
-- Ausgabe: `dist/impartial.html`, `dist/impartial/*.html`; `/impartial/start` leitet auf `/impartial` weiter.
-- Suche: `data-site="thomaspoelzler.com/impartial"` am Suchformular (`site.js` liest es aus).
-- Seit 16.12.2026 fertig, aber auf Thomas’ Wunsch noch nicht für Suchmaschinen (`NOINDEX = True`: `noindex` in den Seiten,
-  `X-Robots-Tag` für `/impartial*` in `_headers`, nicht in der Sitemap). Die persönliche Seite verlinkt weiter auf die
-  Google-Sites-Seite (`src/pages/start.html`, `src/pages/projects.html`). Umstellung erst, wenn Thomas die Domain geklärt hat
-  (dann `NOINDEX = False`, Links auf die neue Adresse, Google-Sites-Seite offline).
+- Suche: `data-site` am Suchformular (`msca-impartial.eu` bzw. `thomaspoelzler.com/impartial`; `site.js` liest es aus).
+- Seit 16.12.2026 fertig, aber auf Thomas’ Wunsch noch nicht für Suchmaschinen (`NOINDEX = True`). Die persönliche Seite
+  verlinkt bis zur Umstellung weiter auf die Google-Sites-Seite (`src/pages/start.html`, `src/pages/projects.html`).
+- Prüfen: beide Fassungen bauen sich mit `python3 src/build.py`; `dist-impartial/` mit eigenem lokalem Server ansehen
+  (saubere Adressen wie bei Cloudflare: `/project` → `project.html`).
 
 Gestaltung nach Screenshots des Originals (1440, 1280, 820, 768, 393 und 390 px, meist ganze Seiten; auf ±1–2 px nachgemessen):
 Unterseiten mit beigem Titelbereich und schwarzem Titel (Maße wie bei der persönlichen Seite); Startseite mit Titelbild

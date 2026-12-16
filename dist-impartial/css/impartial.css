@@ -1,0 +1,152 @@
+/* IMPARTIAL-Projektseite (/impartial): Ergänzungen zu style.css.
+   Kopfleiste, Menü, Seitenmenü, Suche und Umbruchpunkte (767/768 px) kommen unverändert aus style.css.
+   Farben, Titelbilder, Überschriften und Fußzeile wie im Google-Sites-Original
+   (gemessen an Screenshots bei 1440, 1280, 768 und 390 px Breite, 12/2026). */
+
+/* Untertitel auf dem Titelbild der Startseite */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/fonts/oswald-latin-300-normal.woff2) format('woff2');
+}
+
+body.imp {
+  --accent: #938965;
+  --beige: #e8e5de;
+}
+
+/* ---------- Titelbild der Unterseiten: beige, Titel schwarz (Maße aus style.css) ---------- */
+.imp .hero { background: var(--beige); }
+.imp .hero h1 { color: #000; }
+
+/* ---------- Titelbild der Startseite: Justitia (Pixabay, NoName_13) über die ganze Fensterhöhe,
+   aufgehellt mit 40 % Weiß ---------- */
+.imp .hero.cover {
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  padding: 0;
+  background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)),
+              url(../img/title.webp) center / cover no-repeat;
+}
+/* Titel, Balken und Untertitel: Feld von 51,3 % der Textspalte bis zu ihrem rechten Rand (am Handy die ganze
+   Textspalte), senkrecht in der Mitte des Bildes unter der Kopfleiste (1,2 px höher) */
+.imp .cover .hero-text {
+  --pw: min(1154.4px, 97.5% - 93.6px);
+  position: absolute;
+  left: calc((100% - var(--pw)) / 2 + var(--pw) * .513);
+  right: calc((100% - var(--pw)) / 2);
+  top: calc(50% + 26.8px);
+  transform: translateY(-50%);
+  text-align: center;
+}
+.imp .cover h1 {
+  position: static;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #000;
+  font: 500 62px/1.26 var(--head);
+}
+.imp .cover .bar {
+  position: static;
+  display: block;
+  margin: 12.8px auto 0;
+}
+.imp .cover .hero-sub {
+  margin: 16px 0 0;
+  color: #666;
+  font: 300 24px/37px Oswald, var(--head);
+}
+/* Pfeil nach unten, 12 px über dem unteren Rand */
+.imp .scroll-down {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  color: rgba(0, 0, 0, .345);
+}
+.imp .scroll-down svg { display: block; fill: currentColor; }
+.imp .scroll-down:hover { color: rgba(0, 0, 0, .6); }
+.imp #content { scroll-margin-top: var(--bar-h); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.imp .cover) { scroll-behavior: smooth; }
+}
+
+/* ---------- Inhalt: Überschriften 24 pt (32 px), Abstand vor der Fußzeile wie im Original ---------- */
+.imp .content { padding-bottom: 65px; }
+.imp .content h2.sec { margin-top: 44.9px; font-size: 32px; }
+.imp .content > h2.sec:first-child { margin-top: -1.9px; }
+/* Abstände, die im Original von den Textfeldern abhängen: People („Supervisors“, „Collaborators“ näher am
+   vorigen Absatz), Project (Abschnitt „People“ mit größerem Zeilenabstand, danach etwas mehr Platz) */
+.imp .content h2.sec.near { margin-top: 35.9px; }
+.imp .content h2.sec.far { margin-top: 50.9px; }
+.imp .content p.lh30 { line-height: 30px; }
+
+/* Impressum: Absätze wie auf der persönlichen Seite */
+.content.p-impartial-imprint p { padding-right: 19px; }
+
+/* ---------- Fußzeile ---------- */
+.imp-footer p { margin: 0; padding: 0; }
+.imp-foot-main { background: var(--beige); color: var(--ink); }
+.imp-foot-main .page { padding: 37.8px 8px 32px; }
+.imp-foot-main .name { color: var(--accent); font: 400 20px/1.56 var(--sans); }
+.imp-foot-main .links { margin-top: 15.4px; font: 400 16px/24.96px var(--sans); }
+.imp-foot-main .links + .links { margin-top: 16.5px; }
+.imp-foot-main .links a { color: #000; }
+.imp-foot-main .links a.mail { color: inherit; text-decoration: none; }
+.imp-foot-main .social { display: flex; gap: 16px; margin-top: 22px; }
+.imp-foot-main .social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+.imp-foot-main .social svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+
+/* Weißer Streifen: EU-Banner links, Hinweis zur Förderung rechts (hellgrau, Roboto 10 pt) */
+.imp-foot-eu { background: #fff; }
+.imp-foot-eu .page {
+  display: grid;
+  grid-template-columns: 31.7% 1fr;
+  column-gap: calc(2.47% + 9.25px);
+  align-items: start;
+  padding: 24.5px 0 25px;
+}
+.imp-foot-eu .eu img { display: block; width: 100%; height: auto; }
+.imp-foot-eu .funding { padding: 6.8px 8px 5px 0; color: #b7b7b7; font: 400 13.33px/16.25px var(--head); }
+
+/* Tablet-Breiten: im Original etwas mehr Platz vor der Fußzeile (gemessen bei 768 und 820 px) */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .imp .content { padding-bottom: 68.8px; }
+}
+
+/* ---------- Handy (gemessen bei 390 und 393 px) ---------- */
+@media (max-width: 767px) {
+  .imp .cover .hero-text {
+    --pw: calc(94% - 15px);
+    left: calc((100% - var(--pw)) / 2);
+    right: calc((100% - var(--pw)) / 2);
+  }
+  .imp .cover h1 { font-size: 43.33px; }
+  .imp .cover .hero-sub { font-size: 22.67px; line-height: 35px; }
+
+  .imp .content { padding-bottom: 64px; }
+  .imp .content h2.sec { margin: 44px 0 17.88px; font-size: 26.67px; }
+  .imp .content > h2.sec:first-child { margin-top: -0.5px; }
+
+  .imp-foot-main .page { padding: 37.8px 8px 32px; }
+  .imp-foot-main .links { margin-top: 16.4px; }
+  .imp-foot-main .links + .links { margin-top: 16px; }
+  /* EU-Banner über die ganze Textspalte, darunter mit großem Abstand der Hinweis */
+  .imp-foot-eu .page { grid-template-columns: 1fr; row-gap: 55.9px; padding: 22.5px 0 33.4px; }
+  .imp-foot-eu .funding { padding: 0 8px; }
+}
