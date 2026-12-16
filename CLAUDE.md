@@ -96,7 +96,7 @@ Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forth
 in October 2023“ statt „runs from October 2023 to September 2026“ (beides 12/2026 auf Thomas’ Wunsch).
 „Schedule“ auf „Project“: Text von Thomas statt der Stationen (12/2026). Bewusst unverändert: Events in der Zukunftsform, Funktion von
 Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute), Jeroen Hopster als
-Assistant Professor (so laut Uni-Utrecht-Seite, 12/2026; Thomas vermutete Associate).
+Assistant Professor (laut Uni Utrecht, von Thomas 12/2026 bestätigt).
 
 Google-Sites-Seite offline nehmen (erst bei der Umstellung, durch Thomas): Pfeil neben „Veröffentlichen“ →
 „Veröffentlichung aufheben“; die Site bleibt in seinem Drive.
