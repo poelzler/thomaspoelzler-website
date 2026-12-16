@@ -89,9 +89,9 @@ Korrigiert gegenüber dem Original: Tippfehler (infomation, Toyko, Nobert, so ca
 Adresse Hilmgasse 4/I statt Attemsgasse 25/II, tote Links (Sektion, Justin Sytsma, Norbert Paulo – jetzt
 KU Eichstätt-Ingolstadt, Affiliation auf Thomas’ Wunsch angepasst), Oxford auf uehiro.ox.ac.uk, Google-Drive-PDFs
 und Google-Weiterleitungslinks ersetzt, „Publications“ im Kurzporträt auf /research/papers verlinkt,
-Twitter-Link auf x.com. Bewusst unverändert (Thomas entscheidet später): Laufzeit und Schedule, Events in der
-Zukunftsform, „forthcoming“ beim Inquiry-Artikel (erschienen 2024), Funktion von Joanna Demaree-Cotton,
-Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
+Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forthcoming“, 12/2026 auf Thomas’ Wunsch).
+Bewusst unverändert (Thomas entscheidet später): Laufzeit und Schedule, Events in der Zukunftsform, Funktion von
+Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
 
 Offen (am 16.12.2026 gefragt): ob auf der Google-Sites-Seite ein Hinweis auf die neue Adresse stehen oder sie
 unveröffentlicht werden soll (geht nur im Google-Sites-Editor, also durch Thomas). Antwort hier nachtragen.
