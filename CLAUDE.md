@@ -73,29 +73,33 @@ Impressum nach dem Muster der persönlichen Seite (Thomas ist Medieninhaber, Hos
   Schrift des Untertitels auf dem Titelbild: Oswald Light (`/fonts/oswald-latin-300-normal.woff2`, @fontsource/oswald, OFL).
 - Ausgabe: `dist/impartial.html`, `dist/impartial/*.html`; `/impartial/start` leitet auf `/impartial` weiter.
 - Suche: `data-site="thomaspoelzler.com/impartial"` am Suchformular (`site.js` liest es aus).
-- Seit 16.12.2026 fertig und in der Sitemap (`NOINDEX = False`); die persönliche Seite verlinkt auf `/impartial`.
+- Seit 16.12.2026 fertig, aber auf Thomas’ Wunsch noch nicht für Suchmaschinen (`NOINDEX = True`: `noindex` in den Seiten,
+  `X-Robots-Tag` für `/impartial*` in `_headers`, nicht in der Sitemap). Die persönliche Seite verlinkt weiter auf die
+  Google-Sites-Seite (`src/pages/start.html`, `src/pages/projects.html`). Umstellung erst, wenn Thomas die Domain geklärt hat
+  (dann `NOINDEX = False`, Links auf die neue Adresse, Google-Sites-Seite offline).
 
-Gestaltung nach Screenshots des Originals (1440 × 1080 und 1280 × 800 px, ganze Seiten; auf ±1–2 px nachgemessen):
+Gestaltung nach Screenshots des Originals (1440 × 1080, 1280 × 800, 768 und 390 px, ganze Seiten; auf ±1–2 px nachgemessen):
 Unterseiten mit beigem Titelbereich und schwarzem Titel (Maße wie bei der persönlichen Seite); Startseite mit Titelbild
-über die ganze Fensterhöhe, Titel 62 px, Untertitel Oswald 24/37 px #666 rechts (Feld ab 51,3 % der Textspalte, Balken
-23 px unter der Bildmitte), Pfeil nach unten. Überschriften 32 px, Abstand davor 44,9 px; Sonderfälle: People
+über die ganze Fensterhöhe, Titel 62 px (Handy 43,33), Untertitel Oswald 24/37 px (Handy 22,67/35) #666, Feld ab 51,3 %
+der Textspalte (Handy ganze Spalte), senkrecht mittig unter der Kopfleiste; Pfeil nach unten. Bei 768 px bricht das
+Original „IMPARTIA/L“ mitten im Wort um – bewusst nicht übernommen. Überschriften 32 px, Abstand davor 44,9 px; Sonderfälle: People
 (`h2.near`, 35,9 px), Project (Abschnitt „People“ mit `p.lh30`, danach `h2.far`, 50,9 px). Fußzeile: Projektname
 Open Sans 20 px in Akzentfarbe, Links schwarz, X/Facebook schwarz in weißen Kreisen (40 px), darunter weißer Streifen
-mit EU-Banner (31,7 % der Textspalte) und Förderhinweis (Roboto 13,33 px, #b7b7b7). Für die Handy-Ansicht gab es
-keinen Screenshot des Originals: Titelbild der Startseite dort mit mittig gesetztem Text, Überschriften 24,6 px
-(beides eigene Lösung).
+mit EU-Banner (31,7 % der Textspalte) und Förderhinweis (Roboto 13,33 px, #b7b7b7). Handy: Überschriften 26,67 px,
+Abstand vor der Fußzeile 68,5 px, Banner über die ganze Spalte, Hinweis darunter.
 
 Korrigiert gegenüber dem Original: Tippfehler (infomation, Toyko, Nobert, so called), „VOI“ eingeführt,
 Adresse Hilmgasse 4/I statt Attemsgasse 25/II, tote Links (Sektion, Justin Sytsma, Norbert Paulo – jetzt
 KU Eichstätt-Ingolstadt, Affiliation auf Thomas’ Wunsch angepasst), Oxford auf uehiro.ox.ac.uk, Google-Drive-PDFs
 und Google-Weiterleitungslinks ersetzt, „Publications“ im Kurzporträt auf /research/papers verlinkt,
-Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forthcoming“, 12/2026 auf Thomas’ Wunsch).
-Bewusst unverändert (Thomas entscheidet später): Laufzeit und Schedule, Events in der Zukunftsform, Funktion von
-Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute).
+Twitter-Link auf x.com, Inquiry-Artikel mit den Daten aus dem CV (statt „forthcoming“), Startseite „The project started
+in October 2023“ statt „runs from October 2023 to September 2026“ (beides 12/2026 auf Thomas’ Wunsch).
+Bewusst unverändert (Thomas entscheidet später): Schedule auf „Project“, Events in der Zukunftsform, Funktion von
+Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute), Jeroen Hopster als
+Assistant Professor (so laut Uni-Utrecht-Seite, 12/2026; Thomas vermutete Associate).
 
-Entscheidung 16.12.2026: Thomas nimmt die Google-Sites-Seite selbst offline (Pfeil neben „Veröffentlichen“ →
-„Veröffentlichung aufheben“; die Site bleibt in seinem Drive). Handy-Screenshots des Originals gab es nicht (das
-Screenshot-Tool meldete „Failed to load“); schickt Thomas welche, die Handy-Ansicht danach angleichen.
+Google-Sites-Seite offline nehmen (erst bei der Umstellung, durch Thomas): Pfeil neben „Veröffentlichen“ →
+„Veröffentlichung aufheben“; die Site bleibt in seinem Drive.
 
 ## Publikation hinzufügen
 

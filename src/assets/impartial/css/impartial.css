@@ -1,7 +1,7 @@
 /* IMPARTIAL-Projektseite (/impartial): Ergänzungen zu style.css.
    Kopfleiste, Menü, Seitenmenü, Suche und Umbruchpunkte (767/768 px) kommen unverändert aus style.css.
    Farben, Titelbilder, Überschriften und Fußzeile wie im Google-Sites-Original
-   (gemessen an Screenshots bei 1440 × 1080 und 1280 × 800 px, 12/2026). */
+   (gemessen an Screenshots bei 1440, 1280, 768 und 390 px Breite, 12/2026). */
 
 /* Untertitel auf dem Titelbild der Startseite */
 @font-face {
@@ -22,7 +22,7 @@ body.imp {
 .imp .hero h1 { color: #000; }
 
 /* ---------- Titelbild der Startseite: Justitia (Pixabay, NoName_13) über die ganze Fensterhöhe,
-   aufgehellt mit 40 % Weiß; Titel, Balken und Untertitel rechts ---------- */
+   aufgehellt mit 40 % Weiß ---------- */
 .imp .hero.cover {
   display: block;
   height: 100vh;
@@ -32,13 +32,15 @@ body.imp {
   background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)),
               url(../img/title.webp) center / cover no-repeat;
 }
+/* Titel, Balken und Untertitel: Feld von 51,3 % der Textspalte bis zu ihrem rechten Rand (am Handy die ganze
+   Textspalte), senkrecht in der Mitte des Bildes unter der Kopfleiste (1,2 px höher) */
 .imp .cover .hero-text {
-  position: absolute;
-  /* Feld von 51,3 % der Textspalte bis zu ihrem rechten Rand; Balken 23 px unter der Bildmitte */
   --pw: min(1154.4px, 97.5% - 93.6px);
+  position: absolute;
   left: calc((100% - var(--pw)) / 2 + var(--pw) * .513);
   right: calc((100% - var(--pw)) / 2);
-  top: calc(50% - 59.2px);
+  top: calc(50% + 26.8px);
+  transform: translateY(-50%);
   text-align: center;
 }
 .imp .cover h1 {
@@ -47,15 +49,15 @@ body.imp {
   margin: 0;
   padding: 0;
   color: #000;
-  font: 500 62px/62px var(--head);
+  font: 500 62px/1.26 var(--head);
 }
 .imp .cover .bar {
   position: static;
   display: block;
-  margin: 20.2px auto 0;
+  margin: 12.8px auto 0;
 }
 .imp .cover .hero-sub {
-  margin: 16.3px 0 0;
+  margin: 16px 0 0;
   color: #666;
   font: 300 24px/37px Oswald, var(--head);
 }
@@ -92,9 +94,9 @@ body.imp {
 /* ---------- Fußzeile ---------- */
 .imp-footer p { margin: 0; padding: 0; }
 .imp-foot-main { background: var(--beige); color: var(--ink); }
-.imp-foot-main .page { padding: 40.4px 8px 32px; }
-.imp-foot-main .name { color: var(--accent); font: 400 20px/28px var(--sans); }
-.imp-foot-main .links { margin-top: 16.5px; font: 400 16px/24.96px var(--sans); }
+.imp-foot-main .page { padding: 38.8px 8px 32px; }
+.imp-foot-main .name { color: var(--accent); font: 400 20px/1.56 var(--sans); }
+.imp-foot-main .links { margin-top: 14.9px; font: 400 16px/24.96px var(--sans); }
 .imp-foot-main .links + .links { margin-top: 16px; }
 .imp-foot-main .links a { color: #000; }
 .imp-foot-main .links a.mail { color: inherit; text-decoration: none; }
@@ -122,26 +124,22 @@ body.imp {
 .imp-foot-eu .eu img { display: block; width: 100%; height: auto; }
 .imp-foot-eu .funding { padding: 6.8px 8px 0 0; color: #b7b7b7; font: 400 13.33px/16.25px var(--head); }
 
-/* ---------- Handy ---------- */
+/* ---------- Handy (gemessen bei 390 px) ---------- */
 @media (max-width: 767px) {
-  /* Startseite: Titel, Balken und Untertitel mittig auf dem Bild */
-  .imp .hero.cover {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: var(--bar-h) 16px 40px;
+  .imp .cover .hero-text {
+    --pw: calc(94% - 15px);
+    left: calc((100% - var(--pw)) / 2);
+    right: calc((100% - var(--pw)) / 2);
   }
-  .imp .cover .hero-text { position: static; text-align: center; }
-  .imp .cover h1 { font-size: 42px; line-height: 1.2; }
-  .imp .cover .bar { margin-top: 14px; }
-  .imp .cover .hero-sub { margin-top: 16px; font-size: 19px; line-height: 1.5; }
+  .imp .cover h1 { font-size: 43.33px; }
+  .imp .cover .hero-sub { font-size: 22.67px; line-height: 35px; }
 
-  .imp .content h2.sec { margin-top: 44px; font-size: 24.6px; }
+  .imp .content { padding-bottom: 68.5px; }
+  .imp .content h2.sec { margin-top: 44px; font-size: 26.67px; }
   .imp .content > h2.sec:first-child { margin-top: -0.5px; }
 
-  .imp-foot-main .page { padding: 36px 8px 32px; }
-  .imp-foot-eu .page { grid-template-columns: 1fr; row-gap: 16px; padding: 24px 8px 26px; }
-  .imp-foot-eu .eu img { max-width: 366px; }
-  .imp-foot-eu .funding { padding: 0; }
+  .imp-foot-main .page { padding: 37.8px 8px 32px; }
+  /* EU-Banner über die ganze Textspalte, darunter mit großem Abstand der Hinweis */
+  .imp-foot-eu .page { grid-template-columns: 1fr; row-gap: 55.9px; padding: 22.5px 0 33.4px; }
+  .imp-foot-eu .funding { padding: 0 8px; }
 }

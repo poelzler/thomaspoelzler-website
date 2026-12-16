@@ -17,8 +17,9 @@ from urllib.parse import quote
 BASE = "/impartial"            # Adresse der Startseite; alle internen Links beginnen damit
 SITE_URL = "https://www.thomaspoelzler.com"
 
-# True: Seiten nicht in Suchmaschinen und nicht in der Sitemap (war so, solange der Nachbau unfertig war)
-NOINDEX = False
+# True: Seiten nicht in Suchmaschinen und nicht in der Sitemap. Thomas’ Wunsch (16.12.2026): erst umstellen, wenn die
+# Domain geklärt ist; bis dahin bleibt die Google-Sites-Seite die offizielle Projektseite.
+NOINDEX = True
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(ROOT, "impartial", "pages")

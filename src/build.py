@@ -422,7 +422,8 @@ def build_site():
     # Die Vorschau-Adressen bei Cloudflare (pages.dev) sollen nicht in Google erscheinen, nur die eigene Domain
     open(os.path.join(OUT, "_headers"), "w").write(
         "https://thomaspoelzler.pages.dev/*\n  X-Robots-Tag: noindex\n"
-        "https://:version.thomaspoelzler.pages.dev/*\n  X-Robots-Tag: noindex\n")
+        "https://:version.thomaspoelzler.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        + ("/impartial\n  X-Robots-Tag: noindex\n/impartial/*\n  X-Robots-Tag: noindex\n" if impartial.NOINDEX else ""))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE_URL)
