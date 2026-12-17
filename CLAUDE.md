@@ -98,8 +98,11 @@ jedes liefert nur seinen Ordner aus.
 - `src/assets/impartial/css/impartial.css` – Ergänzungen zu `style.css`: Farben (`--accent #938965`, `--beige #e8e5de`),
   Titelbild der Startseite (`.hero.cover`), Überschriften 32 px, Fußzeile (`.imp-foot-main` beige, `.imp-foot-eu` weiß).
 - Bilder in `src/assets/impartial/img/`: `title.webp` (Justitia, Pixabay/NoName_13, mit 40 % Weiß überlagert),
-  `og-image.jpg` (Ausschnitt 1200 × 630 für geteilte Links), `favicon.png` (Waage, Vecteezy, 32 × 32),
-  `funded-by-the-eu.jpg` (EU-Banner). Logo oben links = `/img/logo-unigraz.png` der persönlichen Seite (gleiches Bild).
+  `og-image.jpg` (Ausschnitt 1200 × 630 für geteilte Links), `funded-by-the-eu.jpg` (EU-Banner). Favicon: `favicon.svg`,
+  `favicon.ico` (16/32/48 px, beim Bauen auch als `/favicon.ico` im Wurzelverzeichnis) und `apple-touch-icon.png` – Waage in
+  Weiß auf der Akzentfarbe, nach dem Titelbild gezeichnet, erzeugt mit `python3 src/make_impartial_icons.py` (braucht
+  `rsvg-convert`); ersetzt die Waage von Vecteezy, im Impressum entfällt die Quellenangabe dazu.
+  Logo oben links = `/img/logo-unigraz.png` der persönlichen Seite (gleiches Bild).
   Schrift des Untertitels auf dem Titelbild: Oswald Light (`/fonts/oswald-latin-300-normal.woff2`, @fontsource/oswald, OFL).
 - Suche: `data-site` am Suchformular (`msca-impartial.eu` bzw. `thomaspoelzler.com/impartial`; `site.js` liest es aus).
 - Seit 16.12.2026 fertig; seit 17.12.2026 online unter https://msca-impartial.eu/ und für Suchmaschinen freigegeben

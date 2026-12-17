@@ -99,12 +99,15 @@ TOPICS = ["veil of ignorance", "impartiality", "impartial moral reasoning", "ori
           "moral psychology", "moral judgment", "thought experiments", "ethics", "justice"]
 
 # Bilder aus dem Original (12/2026 von Thomas geschickt): Logo der Uni Graz (dieselbe Datei wie auf der
-# persönlichen Seite), EU-Banner, Favicon (Waage, Vecteezy), Titelbild der Startseite (Justitia, Pixabay/NoName_13,
-# in impartial.css); og-image.jpg ist ein Ausschnitt des Titelbilds für geteilte Links.
-# Pfade der eigenen Bilder relativ zum Ordner T["assets"].
+# persönlichen Seite), EU-Banner, Titelbild der Startseite (Justitia, Pixabay/NoName_13, in impartial.css);
+# og-image.jpg ist ein Ausschnitt des Titelbilds für geteilte Links. Favicon (Waage nach dem Titelbild, weiß auf der
+# Akzentfarbe) und iPhone-Symbol erzeugt src/make_impartial_icons.py (12/2026, ersetzt die Waage von Vecteezy).
+# Pfade der eigenen Bilder relativ zum Ordner T["assets"]; @A@ wird zu T["assets"].
 LOGO = '<img class="logo" src="/img/logo-unigraz.png" width="52" height="44" alt="University of Graz">'
 EU_BANNER = '<img src="%s/img/funded-by-the-eu.jpg" width="1280" height="260" alt="Funded by the European Union" loading="lazy">'
-FAVICON = '<link rel="icon" href="%s/img/favicon.png" type="image/png" sizes="32x32">'
+FAVICON = ('<link rel="icon" href="@A@/img/favicon.ico" sizes="48x48">\n'
+           '<link rel="icon" href="@A@/img/favicon.svg" type="image/svg+xml" sizes="any">\n'
+           '<link rel="apple-touch-icon" href="@A@/img/apple-touch-icon.png">')
 OG_IMAGE = ("/img/og-image.jpg", 1200, 630, "Statue of Lady Justice holding scales")
 TITLE_IMAGE = "/img/title.webp"
 
@@ -185,7 +188,7 @@ def head(b, page, css, ld=True):
         '%s'
         '<meta name="twitter:card" content="summary_large_image">\n'
         '%s%s</head>\n'
-    ) % (b.e(page["title"]), b.e(page["description"]), FAVICON % T["assets"], url,
+    ) % (b.e(page["title"]), b.e(page["description"]), FAVICON.replace("@A@", T["assets"]), url,
          b.e(page["title"]), url, b.e(page["description"]), og_img, css, structured_data(page) if ld else "")
 
 
@@ -305,6 +308,8 @@ def build_domain(b):
     # Schriften, Grund-CSS, Skript und Uni-Logo der persönlichen Seite; eigene CSS-Datei und Bilder
     shutil.copytree(os.path.join(ASSETS, "fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(ASSETS, "impartial", "img"), os.path.join(out, "img"))
+    # /favicon.ico ist die Standardadresse, die Browser und Suchmaschinen ohne Hinweis im Seitenkopf abfragen
+    shutil.copy2(os.path.join(ASSETS, "impartial", "img", "favicon.ico"), os.path.join(out, "favicon.ico"))
     for src, dst in (("css/fonts.css", "css/fonts.css"), ("css/style.css", "css/style.css"),
                      ("impartial/css/impartial.css", "css/impartial.css"), ("js/site.js", "js/site.js"),
                      ("img/logo-unigraz.png", "img/logo-unigraz.png"), ("img/header.svg", "img/header.svg")):
