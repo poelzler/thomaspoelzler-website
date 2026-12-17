@@ -1,0 +1,15 @@
+{
+  // Projektseite IMPARTIAL (msca-impartial.eu): nur statische Dateien aus dist-impartial, kein Skript.
+  // Cloudflare Workers Builds, Deploy-Befehl im Cloudflare-Projekt: npx wrangler deploy -c wrangler.impartial.jsonc
+  // Der Name muss mit dem Projektnamen in Cloudflare übereinstimmen.
+  "name": "msca-impartial",
+  "compatibility_date": "2026-11-28",
+  // Nur über die eigene Domain erreichbar (keine workers.dev-Adresse, keine Vorschau-Adressen).
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist-impartial",
+    // dist-impartial/404.html für unbekannte Adressen (bei Cloudflare Pages automatisch, bei Workers einzustellen)
+    "not_found_handling": "404-page"
+  }
+}

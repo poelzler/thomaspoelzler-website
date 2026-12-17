@@ -306,10 +306,11 @@ def build_domain(b):
     open(os.path.join(out, "404.html"), "w", encoding="utf-8").write(doc)
     # Weiterleitungen (auch falls jemand die Pfade der alten Fassung /impartial/... an die Domain hängt)
     open(os.path.join(out, "_redirects"), "w").write("/start / 301\n/impartial / 301\n/impartial/* /:splat 301\n")
-    # pages.dev-Adressen nie in Suchmaschinen; bis zur Umstellung die ganze Seite nicht
+    # pages.dev- und workers.dev-Adressen nie in Suchmaschinen; bis zur Umstellung die ganze Seite nicht
     open(os.path.join(out, "_headers"), "w").write(
         "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
         "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        "https://:version.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n"
         + ("/*\n  X-Robots-Tag: noindex\n" if NOINDEX else ""))
     robots = "User-agent: *\nAllow: /\n"
     if not NOINDEX:

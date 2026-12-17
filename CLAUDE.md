@@ -32,7 +32,7 @@ Kommunikation mit Thomas: Deutsch, kurz, ohne Fachjargon, ohne typische KI-Flosk
   - `img/papers/<slug>.jpg` – Vorschaubilder (nur für die abgeschalteten Einzelseiten), erzeugt mit `python3 src/make_thumbs.py`
     (nimmt `src/covers/<slug>.pdf`, falls vorhanden, sonst die erste PDF-Seite).
 - `dist/` – fertige Website (wird committet; Cloudflare Pages liefert sie aus, ohne Build-Befehl).
-- `dist-impartial/` – fertige IMPARTIAL-Projektseite für msca-impartial.eu (eigenes Cloudflare-Pages-Projekt, siehe unten).
+- `dist-impartial/` – fertige IMPARTIAL-Projektseite für msca-impartial.eu (eigenes Cloudflare-Projekt mit `wrangler.impartial.jsonc`, siehe unten).
 - `dist/_redirects` (Weiterleitungen alter Adressen) und `dist/_headers` werden in `src/build.py`
   (`build_site`) geschrieben. Die `noindex`-Regeln für `*.pages.dev` müssen bleiben. `SITE_URL` ist `https://www.thomaspoelzler.com`.
 - `cv/CV_Thomas_Poelzler.docx` – **Hauptdatei des Lebenslaufs** (immer diese bearbeiten).
@@ -64,14 +64,21 @@ Medieninhaber, Hosting Cloudflare).
 
 Adresse: eigene Domain `msca-impartial.eu` (Thomas, 16.12.2026 bei Spaceship für 10 Jahre registriert; Cloudflare Registrar
 kann keine .eu-Domains). Vorgesehene Einrichtung: Domain als Zone in Thomas’ Cloudflare-Konto (Free), Nameserver bei Spaceship
-auf Cloudflare umgestellt, zweites Cloudflare-Pages-Projekt (Vorschlag `msca-impartial`) aus diesem Repository, Branch `main`,
-kein Build-Befehl, Ausgabeordner `dist-impartial`, eigene Domain `msca-impartial.eu` (www optional, Weiterleitung auf ohne www).
-Beide Pages-Projekte bauen bei jedem Push; jedes liefert nur seinen Ordner aus.
+auf Cloudflare umgestellt; zweites Cloudflare-Projekt `msca-impartial` aus diesem Repository (Branch `main`). Im Dashboard
+(Stand 12/2026) legt „Create application → From Git repository“ nur noch Workers-Projekte an (Pages nur über den kleinen Link
+„legacy Pages workflow“). Deshalb ein Worker mit statischen Dateien: Konfiguration in `wrangler.impartial.jsonc`
+(`assets.directory` = `./dist-impartial`, `not_found_handling` = `404-page`, `workers_dev` und `preview_urls` aus; die Datei heißt
+absichtlich nicht `wrangler.jsonc`, damit das Pages-Projekt `thomaspoelzler` sie nicht als eigene Konfiguration erkennt).
+Formular: Projektname `msca-impartial`, Build-Befehl leer, Deploy-Befehl `npx wrangler deploy -c wrangler.impartial.jsonc`,
+Preview-Befehl `npx wrangler versions upload -c wrangler.impartial.jsonc`. Domain danach: Worker → Settings → Domains & Routes →
+Add → Custom Domain → `msca-impartial.eu` (DNS-Eintrag und Zertifikat legt Cloudflare selbst an; `www` wäre ein eigener
+Eintrag mit Weiterleitung, optional). Beide Projekte (`thomaspoelzler` als Pages, `msca-impartial` als Worker) bauen bei jedem Push;
+jedes liefert nur seinen Ordner aus.
 
 `src/impartial.py` baut aus denselben Quellen zwei Fassungen, die sich nur in den Adressen unterscheiden (`TARGETS`):
 - `dist-impartial/` – Seiten im Wurzelverzeichnis (`/`, `/project` …), eigene Kopien von CSS, Schriften, Skript und Bildern
   (`/css/impartial.css`, `/img/…`), `404.html`, `_redirects` (`/start`, alte `/impartial/…`-Pfade), `_headers`
-  (`noindex` für `*.pages.dev` immer, für alles solange `NOINDEX = True`), `robots.txt`; Sitemap erst mit `NOINDEX = False`.
+  (`noindex` für `*.pages.dev` und `*.workers.dev` immer, für alles solange `NOINDEX = True`), `robots.txt`; Sitemap erst mit `NOINDEX = False`.
 - `dist/impartial.html`, `dist/impartial/*.html` – Kopie unter thomaspoelzler.com/impartial, solange `SUBFOLDER = True`
   (immer `noindex`, nicht in der Sitemap der persönlichen Seite).
 - Umstellung (erst wenn Thomas es sagt und die Domain läuft): `NOINDEX = False`; `SUBFOLDER = False` (dann leiten
