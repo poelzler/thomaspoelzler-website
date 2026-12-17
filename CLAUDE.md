@@ -81,7 +81,8 @@ jedes liefert nur seinen Ordner aus.
   (`noindex` für `*.pages.dev` und `*.workers.dev` immer, für alles solange `NOINDEX = True`), `robots.txt`; Sitemap erst mit `NOINDEX = False`.
 - `dist/impartial.html`, `dist/impartial/*.html` – Kopie unter thomaspoelzler.com/impartial, solange `SUBFOLDER = True`
   (immer `noindex`, nicht in der Sitemap der persönlichen Seite).
-- Umstellung (am 17.12.2026 erledigt; offen nur noch Thomas’ Teil: Google Sites offline, Links auf X/Facebook): `SUBFOLDER = False` (dann leiten
+- Umstellung (am 17.12.2026 erledigt, Google-Sites-Seite am selben Tag von Thomas offline genommen; offen nur noch Thomas’
+  Links auf X/Facebook): `SUBFOLDER = False` (dann leiten
   `/impartial` und `/impartial/*` per `dist/_redirects` auf dieselbe Seite der Domain weiter); Links in `src/pages/start.html`
   und `src/pages/projects.html` von Google Sites auf `https://msca-impartial.eu/`; Thomas nimmt die Google-Sites-Seite offline
   und ändert die Links in den Profilen auf X und Facebook.
@@ -110,7 +111,8 @@ jedes liefert nur seinen Ordner aus.
 - Suchmaschinen (Wunsch von Thomas, 17.12.2026): gefunden werden über die Themen (veil of ignorance, impartiality,
   moral psychology …) und unter den Namen nur über seinen; bei einer Suche nach seinem Namen soll thomaspoelzler.com
   immer vor der Projektseite stehen. Umsetzung: Titel mit Thema („IMPARTIAL - Project: Impartiality and the Veil of
-  Ignorance“ usw.), Beschreibungen bis 160 Zeichen, `TOPICS` als keywords der strukturierten Daten; Thomas dort nur mit
+  Ignorance“ usw.), Beschreibungen möglichst bis 160 Zeichen (Startseite im Wortlaut von Thomas: „Website of the Marie
+  Skłodowska-Curie Project IMPARTIAL (…), led by Thomas Pölzler.“), `TOPICS` als keywords der strukturierten Daten; Thomas dort nur mit
   @id/Adresse der persönlichen Seite (keine eigene Personenbeschreibung); People und Imprint `"noindex": True` (auch nicht
   in der Sitemap); Namen anderer Personen auf Project und Publications in `<span data-nosnippet>`. Neue Namen anderer
   Personen auf indexierten Seiten ebenso einpacken.
@@ -139,8 +141,8 @@ veralteter Termine (beides 12/2026). Bewusst unverändert: Funktion von
 Joanna Demaree-Cotton, Name „Uehiro Centre for Practical Ethics“ (heute Uehiro Oxford Institute), Jeroen Hopster als
 Assistant Professor (laut Uni Utrecht, von Thomas 12/2026 bestätigt).
 
-Google-Sites-Seite offline nehmen (erst bei der Umstellung, durch Thomas): Pfeil neben „Veröffentlichen“ →
-„Veröffentlichung aufheben“; die Site bleibt in seinem Drive.
+Google-Sites-Seite offline genommen (17.12.2026, durch Thomas: Pfeil neben „Veröffentlichen“ → „Veröffentlichung
+aufheben“); die Site bleibt in seinem Drive, die alte Adresse führt seither auf die Google-Anmeldung.
 
 ## Publikation hinzufügen
 
