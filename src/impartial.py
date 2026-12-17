@@ -7,12 +7,18 @@ js/site.js); eigene Inhalte (src/impartial/pages/), eigene Fußzeile und Ergänz
 src/assets/impartial/css/impartial.css. Wird von build.py (build_site) aufgerufen.
 
 Aus denselben Quellen entstehen zwei Fassungen, die sich nur in den Adressen unterscheiden:
-- dist-impartial/  für die eigene Domain (eigenes Cloudflare-Pages-Projekt mit Ausgabeordner dist-impartial),
+- dist-impartial/  für die eigene Domain (Cloudflare-Projekt msca-impartial, Konfiguration wrangler.impartial.jsonc),
 - dist/impartial*  Kopie unter thomaspoelzler.com/impartial (SUBFOLDER = True, immer noindex);
                    mit SUBFOLDER = False leiten diese Adressen stattdessen auf die Domain weiter.
 
 In den Inhaltsdateien wird href="pdf:Dateiname.pdf" zum Link auf die PDF-Datei in
 src/assets/files/papers/ der persönlichen Seite und @SITE@ zum Link auf die Startseite (Impressum).
+
+Suchmaschinen (Thomas’ Wunsch, 17.12.2026): Die Seite soll über die Themen gefunden werden, über Namen nur über
+seinen eigenen, und bei einer Suche nach seinem Namen nie vor thomaspoelzler.com stehen. Deshalb: Themen in Titeln,
+Beschreibungen und strukturierten Daten; in den Metadaten kein Name außer seinem, als Person mit der @id der
+persönlichen Seite; People (Betreuer, Kooperationspartner, sein Kurzporträt) und Imprint mit noindex und nicht in der
+Sitemap; Namen anderer Personen auf den übrigen Seiten in <span data-nosnippet> (nicht in Googles Textauszug).
 """
 import json
 import os
@@ -24,9 +30,9 @@ from urllib.parse import quote
 PERSONAL_URL = "https://www.thomaspoelzler.com"   # persönliche Seite: PDFs, Person in den strukturierten Daten
 DOMAIN = "msca-impartial.eu"                       # eigene Domain (Thomas, 12/2026 bei Spaceship registriert)
 
-# True: Seiten der Domain nicht in Suchmaschinen und nicht in der Sitemap. Thomas’ Wunsch (16.12.2026): erst umstellen,
-# wenn die Domain eingerichtet ist; bis dahin bleibt die Google-Sites-Seite die offizielle Projektseite.
-NOINDEX = True
+# True: Seiten der Domain nicht in Suchmaschinen und nicht in der Sitemap. Am 16.12.2026 auf Thomas’ Wunsch True,
+# seit 17.12.2026 False (Domain eingerichtet, Seite für Suchmaschinen freigegeben).
+NOINDEX = False
 # True: zusätzlich Kopie unter thomaspoelzler.com/impartial (immer noindex). False (nach der Umstellung): die alten
 # Adressen thomaspoelzler.com/impartial/... leiten auf dieselbe Seite der Domain weiter.
 SUBFOLDER = True
@@ -68,23 +74,28 @@ PROJECT = "MSCA Project Making Morality Impartial: An Experimental Investigation
 
 NAV = [("Start", ""), ("Project", "/project"), ("People", "/people"), ("Publications", "/publications"), ("Events", "/events")]
 
-# Seitentitel wie bei Google Sites („IMPARTIAL - Project“ usw.)
+# Seitentitel nach dem Muster von Google Sites („IMPARTIAL - Project“), seit 17.12.2026 mit Thema (Suchmaschinen);
+# Beschreibungen bis 160 Zeichen (Textauszug bei Google). noindex: nicht in Suchmaschinen, nicht in der Sitemap.
 PAGES = [
     {"rel": "", "src": "start.html", "hero": "IMPARTIAL", "cover": True,
      "sub": "MSCA Project Making Morality Impartial<br>An Experimental Investigation of the Veil of Ignorance",
-     "title": "IMPARTIAL",
-     "description": "IMPARTIAL (Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance) is a Marie Skłodowska-Curie project at the University of Graz."},
-    {"rel": "/project", "src": "project.html", "hero": "Project", "title": "IMPARTIAL - Project",
-     "description": "Aims, people, institutions and schedule of the MSCA project IMPARTIAL, an experimental investigation of the veil of ignorance thought experiment."},
-    {"rel": "/people", "src": "people.html", "hero": "People", "title": "IMPARTIAL - People",
+     "title": "IMPARTIAL - Experimental Investigation of the Veil of Ignorance",
+     "description": "Marie Skłodowska-Curie project led by Thomas Pölzler (University of Graz): an experimental investigation of the veil of ignorance and impartial moral reasoning."},
+    {"rel": "/project", "src": "project.html", "hero": "Project", "title": "IMPARTIAL - Project: Impartiality and the Veil of Ignorance",
+     "description": "How robust and how effective is the veil of ignorance as a tool for impartial moral reasoning? Aims, supervisors and institutions of the MSCA project IMPARTIAL."},
+    {"rel": "/people", "src": "people.html", "hero": "People", "title": "IMPARTIAL - People", "noindex": True,
      "description": "Principal investigator, supervisors and collaborators of the MSCA project IMPARTIAL on the veil of ignorance (University of Graz)."},
-    {"rel": "/publications", "src": "publications.html", "hero": "Publications", "title": "IMPARTIAL - Publications",
-     "description": "Journal articles, essays for the general public, groundwork papers, study registrations and data of the MSCA project IMPARTIAL on the veil of ignorance."},
+    {"rel": "/publications", "src": "publications.html", "hero": "Publications", "title": "IMPARTIAL - Publications on the Veil of Ignorance",
+     "description": "Journal articles, public essays, groundwork papers, study registrations and data of the MSCA project IMPARTIAL on the veil of ignorance and impartiality."},
     {"rel": "/events", "src": "events.html", "hero": "Events", "title": "IMPARTIAL - Events",
-     "description": "Workshop, conference, public event and presentations of the MSCA project IMPARTIAL on the veil of ignorance."},
-    {"rel": "/imprint", "src": "imprint.html", "hero": "Imprint", "title": "IMPARTIAL - Imprint",
+     "description": "Workshop, conference, public event and presentations of the MSCA project IMPARTIAL on the veil of ignorance and impartial moral reasoning."},
+    {"rel": "/imprint", "src": "imprint.html", "hero": "Imprint", "title": "IMPARTIAL - Imprint", "noindex": True,
      "description": "Imprint and data protection declaration of the website of the MSCA project IMPARTIAL (University of Graz)."},
 ]
+
+# Themen für die strukturierten Daten (keywords); bewusst ohne Personennamen
+TOPICS = ["veil of ignorance", "impartiality", "impartial moral reasoning", "original position", "experimental philosophy",
+          "moral psychology", "moral judgment", "thought experiments", "ethics", "justice"]
 
 # Bilder aus dem Original (12/2026 von Thomas geschickt): Logo der Uni Graz (dieselbe Datei wie auf der
 # persönlichen Seite), EU-Banner, Favicon (Waage, Vecteezy), Titelbild der Startseite (Justitia, Pixabay/NoName_13,
@@ -124,10 +135,15 @@ def project_ld():
         "name": "IMPARTIAL",
         "alternateName": "Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance",
         "url": home_url(),
-        "description": "Marie Skłodowska-Curie project investigating the veil of ignorance thought experiment with the methods of experimental philosophy.",
+        "description": "Marie Skłodowska-Curie project that investigates the veil of ignorance thought experiment, a tool for "
+                       "impartial moral reasoning, with the methods of experimental philosophy and moral psychology.",
+        "keywords": ", ".join(TOPICS),
+        "foundingDate": "2023-10",
         "funder": {"@type": "Organization", "name": "European Union"},
         "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Graz", "url": "https://www.uni-graz.at/en/"},
+        # nur Thomas, mit der @id und Adresse der persönlichen Seite (dort steht die vollständige Person)
         "member": [{"@type": "Person", "@id": PERSONAL_URL + "/#person", "name": "Thomas Pölzler", "url": PERSONAL_URL + "/"}],
+        "sameAs": [href for _, href, _ in SOCIAL],
     }
 
 
@@ -156,7 +172,7 @@ def head(b, page, css, ld=True):
         css = '<link rel="preload" as="image" href="%s%s" type="image/webp">\n' % (T["assets"], TITLE_IMAGE) + css
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        + ('<meta name="robots" content="noindex">\n' if noindex() else '')
+        + ('<meta name="robots" content="noindex">\n' if noindex() or page.get("noindex") else '')
         + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>%s</title>\n<meta name="description" content="%s">\n'
         '<meta name="author" content="Thomas Pölzler">\n'
@@ -316,6 +332,8 @@ def build_domain(b):
     if not NOINDEX:
         urls = ""
         for p in PAGES:
+            if p.get("noindex"):
+                continue
             lm = lastmod(p)
             urls += "  <url><loc>%s%s</loc>%s</url>\n" % (T["site_url"], path(p["rel"]), "<lastmod>%s</lastmod>" % lm if lm else "")
         open(os.path.join(out, "sitemap.xml"), "w").write(

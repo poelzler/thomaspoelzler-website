@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://msca-impartial.eu/sitemap.xml
