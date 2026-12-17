@@ -106,8 +106,10 @@ jedes liefert nur seinen Ordner aus.
   (`NOINDEX = False`, Sitemap und robots.txt der Domain), `SUBFOLDER = False`, Links in `src/pages/start.html` und
   `src/pages/projects.html` zeigen auf die Domain. Zone aktiv, Nameserver jimmy/olivia.ns.cloudflare.com, eigene Domain
   im Worker `msca-impartial` von Thomas verbunden (Dashboard). `www.msca-impartial.eu` lässt sich im neuen Dialog
-  „Connect domain“ nicht verbinden („No zones match …“, bekanntes Problem bei Subdomains, 12/2026); falls gewünscht:
-  DNS-Eintrag `www` (AAAA `100::`, Proxy an) und Redirect Rule „Redirect from WWW to root“.
+  „Connect domain“ nicht verbinden („No zones match …“, bekanntes Problem bei Subdomains, 12/2026). Deshalb leitet seit
+  17.12.2026 eine Redirect Rule (301, Pfad bleibt erhalten) `www` auf die Adresse ohne www um. Thomas hat sie im Dashboard
+  eingerichtet; der vorhandene `www`-Eintrag unter DNS steht auf „Proxied“ (Inhalt egal, die Regel greift vor dem Zugriff
+  auf den Server). Am selben Tag geprüft: Startseite und Unterseiten laden unter www, Links zeigen auf die Adresse ohne www.
 - Suchmaschinen (Wunsch von Thomas, 17.12.2026): gefunden werden über die Themen (veil of ignorance, impartiality,
   moral psychology …) und unter den Namen nur über seinen; bei einer Suche nach seinem Namen soll thomaspoelzler.com
   immer vor der Projektseite stehen. Umsetzung: Titel mit Thema („IMPARTIAL - Project: Impartiality and the Veil of
