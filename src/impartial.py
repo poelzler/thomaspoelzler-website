@@ -33,9 +33,9 @@ DOMAIN = "msca-impartial.eu"                       # eigene Domain (Thomas, 12/2
 # True: Seiten der Domain nicht in Suchmaschinen und nicht in der Sitemap. Am 16.12.2026 auf Thomas’ Wunsch True,
 # seit 17.12.2026 False (Domain eingerichtet, Seite für Suchmaschinen freigegeben).
 NOINDEX = False
-# True: zusätzlich Kopie unter thomaspoelzler.com/impartial (immer noindex). False (nach der Umstellung): die alten
-# Adressen thomaspoelzler.com/impartial/... leiten auf dieselbe Seite der Domain weiter.
-SUBFOLDER = True
+# True: zusätzlich Kopie unter thomaspoelzler.com/impartial (immer noindex). False (nach der Umstellung, seit 17.12.2026):
+# die alten Adressen thomaspoelzler.com/impartial/... leiten auf dieselbe Seite der Domain weiter.
+SUBFOLDER = False
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "assets")

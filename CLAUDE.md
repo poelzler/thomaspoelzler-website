@@ -81,7 +81,7 @@ jedes liefert nur seinen Ordner aus.
   (`noindex` für `*.pages.dev` und `*.workers.dev` immer, für alles solange `NOINDEX = True`), `robots.txt`; Sitemap erst mit `NOINDEX = False`.
 - `dist/impartial.html`, `dist/impartial/*.html` – Kopie unter thomaspoelzler.com/impartial, solange `SUBFOLDER = True`
   (immer `noindex`, nicht in der Sitemap der persönlichen Seite).
-- Umstellung (Thomas hat sie am 17.12.2026 beauftragt; `NOINDEX = False` erledigt, der Rest sobald die Domain läuft): `SUBFOLDER = False` (dann leiten
+- Umstellung (am 17.12.2026 erledigt; offen nur noch Thomas’ Teil: Google Sites offline, Links auf X/Facebook): `SUBFOLDER = False` (dann leiten
   `/impartial` und `/impartial/*` per `dist/_redirects` auf dieselbe Seite der Domain weiter); Links in `src/pages/start.html`
   und `src/pages/projects.html` von Google Sites auf `https://msca-impartial.eu/`; Thomas nimmt die Google-Sites-Seite offline
   und ändert die Links in den Profilen auf X und Facebook.
@@ -101,10 +101,12 @@ jedes liefert nur seinen Ordner aus.
   `funded-by-the-eu.jpg` (EU-Banner). Logo oben links = `/img/logo-unigraz.png` der persönlichen Seite (gleiches Bild).
   Schrift des Untertitels auf dem Titelbild: Oswald Light (`/fonts/oswald-latin-300-normal.woff2`, @fontsource/oswald, OFL).
 - Suche: `data-site` am Suchformular (`msca-impartial.eu` bzw. `thomaspoelzler.com/impartial`; `site.js` liest es aus).
-- Seit 16.12.2026 fertig; seit 17.12.2026 für Suchmaschinen freigegeben (`NOINDEX = False`, Sitemap und robots.txt der Domain).
-  Die persönliche Seite verlinkt weiter auf die Google-Sites-Seite (`src/pages/start.html`, `src/pages/projects.html`),
-  bis die Domain erreichbar ist (Stand 17.12.2026: Zone aktiv, Nameserver jimmy/olivia.ns.cloudflare.com, eigene Domain
-  im Worker `msca-impartial` noch von Thomas zu verbinden); danach `SUBFOLDER = False` und die Links umstellen.
+- Seit 16.12.2026 fertig; seit 17.12.2026 online unter https://msca-impartial.eu/ und für Suchmaschinen freigegeben
+  (`NOINDEX = False`, Sitemap und robots.txt der Domain), `SUBFOLDER = False`, Links in `src/pages/start.html` und
+  `src/pages/projects.html` zeigen auf die Domain. Zone aktiv, Nameserver jimmy/olivia.ns.cloudflare.com, eigene Domain
+  im Worker `msca-impartial` von Thomas verbunden (Dashboard). `www.msca-impartial.eu` lässt sich im neuen Dialog
+  „Connect domain“ nicht verbinden („No zones match …“, bekanntes Problem bei Subdomains, 12/2026); falls gewünscht:
+  DNS-Eintrag `www` (AAAA `100::`, Proxy an) und Redirect Rule „Redirect from WWW to root“.
 - Suchmaschinen (Wunsch von Thomas, 17.12.2026): gefunden werden über die Themen (veil of ignorance, impartiality,
   moral psychology …) und unter den Namen nur über seinen; bei einer Suche nach seinem Namen soll thomaspoelzler.com
   immer vor der Projektseite stehen. Umsetzung: Titel mit Thema („IMPARTIAL - Project: Impartiality and the Veil of
