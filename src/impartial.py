@@ -75,12 +75,13 @@ PROJECT = "MSCA Project Making Morality Impartial: An Experimental Investigation
 NAV = [("Start", ""), ("Project", "/project"), ("People", "/people"), ("Publications", "/publications"), ("Events", "/events")]
 
 # Seitentitel nach dem Muster von Google Sites („IMPARTIAL - Project“), seit 17.12.2026 mit Thema (Suchmaschinen);
+# Startseite: „IMPARTIAL - MSCA Project“ (Wunsch von Thomas, 17.12.2026), das Thema steht dort in Beschreibung und Untertitel;
 # Beschreibungen möglichst bis 160 Zeichen (Textauszug bei Google); Startseite: Wortlaut von Thomas (17.12.2026, 163 Zeichen).
 # noindex: nicht in Suchmaschinen, nicht in der Sitemap.
 PAGES = [
     {"rel": "", "src": "start.html", "hero": "IMPARTIAL", "cover": True,
      "sub": "MSCA Project Making Morality Impartial<br>An Experimental Investigation of the Veil of Ignorance",
-     "title": "IMPARTIAL - Experimental Investigation of the Veil of Ignorance",
+     "title": "IMPARTIAL - MSCA Project",
      "description": "Website of the Marie Skłodowska-Curie Project IMPARTIAL (Making Morality Impartial: An Experimental Investigation of the Veil of Ignorance), led by Thomas Pölzler."},
     {"rel": "/project", "src": "project.html", "hero": "Project", "title": "IMPARTIAL - Project: Impartiality and the Veil of Ignorance",
      "description": "How robust and how effective is the veil of ignorance as a tool for impartial moral reasoning? Aims, supervisors and institutions of the MSCA project IMPARTIAL."},

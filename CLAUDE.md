@@ -116,7 +116,8 @@ jedes liefert nur seinen Ordner aus.
 - Suchmaschinen (Wunsch von Thomas, 17.12.2026): gefunden werden über die Themen (veil of ignorance, impartiality,
   moral psychology …) und unter den Namen nur über seinen; bei einer Suche nach seinem Namen soll thomaspoelzler.com
   immer vor der Projektseite stehen. Umsetzung: Titel mit Thema („IMPARTIAL - Project: Impartiality and the Veil of
-  Ignorance“ usw.), Beschreibungen möglichst bis 160 Zeichen (Startseite im Wortlaut von Thomas: „Website of the Marie
+  Ignorance“ usw.; Startseite auf Wunsch von Thomas (17.12.2026) bewusst ohne Thema: „IMPARTIAL - MSCA Project“),
+  Beschreibungen möglichst bis 160 Zeichen (Startseite im Wortlaut von Thomas: „Website of the Marie
   Skłodowska-Curie Project IMPARTIAL (…), led by Thomas Pölzler.“), `TOPICS` als keywords der strukturierten Daten; Thomas dort nur mit
   @id/Adresse der persönlichen Seite (keine eigene Personenbeschreibung); People und Imprint `"noindex": True` (auch nicht
   in der Sitemap); Namen anderer Personen auf Project und Publications in `<span data-nosnippet>`. Neue Namen anderer
